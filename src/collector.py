@@ -9,6 +9,7 @@ collector.py — BCC 程序加载与周期性数据读取
 """
 
 import ctypes
+import os
 import pathlib
 import re
 import sys
@@ -461,6 +462,20 @@ class Collector:
             attr.inherit = 1
         return attr
 
+    @staticmethod
+    def _is_perf_event_supported(attr: Any) -> bool:
+        """Probe whether the host PMU supports (attr.type, attr.config) without C stderr spam."""
+        try:
+            libc = ctypes.CDLL(None, use_errno=True)
+            sys_perf_event_open = 298  # x86_64 __NR_perf_event_open
+            fd = libc.syscall(sys_perf_event_open, ctypes.byref(attr), -1, 0, -1, 0)
+            if fd >= 0:
+                os.close(fd)
+                return True
+            return False
+        except Exception:
+            return True
+
     def _attach_raw_event(
         self, attr: Any, fn_name: str, label: str,
         pid_override: Optional[int] = None,
@@ -471,6 +486,9 @@ class Collector:
             传入 -1 即表示全局挂载（所有进程）。
         """
         if self._bpf is None:
+            return False
+        if not self._is_perf_event_supported(attr):
+            print(f"[info] 硬件不支持 {label}，已跳过", flush=True)
             return False
         if pid_override is not None:
             pid = pid_override
@@ -515,6 +533,16 @@ class Collector:
         if self._bpf is None or not events:
             return False
 
+        supported_events: list[tuple[Any, str, str]] = []
+        for attr, fn, label in events:
+            if self._is_perf_event_supported(attr):
+                supported_events.append((attr, fn, label))
+            else:
+                print(f"[info] 硬件不支持 {label}，已跳过", flush=True)
+        events = supported_events
+        if not events:
+            return False
+
         if inherit:
             for attr, _, _ in events:
                 attr.inherit = 1
@@ -529,9 +557,9 @@ class Collector:
         l_attr, l_fn, l_label = events[0]
         try:
             bpf.attach_perf_event_raw(attr=l_attr, fn_name=l_fn.encode(), pid=pid)
+            rate_desc = f"sample_freq={l_attr.sample_freq}Hz" if getattr(l_attr, "freq", 0) else f"sample_period={l_attr.sample_period}"
             print(
-                f"[probe] [grp-leader] {l_label}"
-                f"  sample_period={l_attr.sample_period}",
+                f"[probe] [grp-leader] {l_label}  {rate_desc}",
                 flush=True,
             )
         except Exception as exc:
