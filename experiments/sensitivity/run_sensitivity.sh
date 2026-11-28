@@ -54,7 +54,7 @@ echo "结果目录: $RESULTS_BASE"
 # 1. 不同采样率
 echo "--- 采样率扫描 ---"
 for rate in 50 100 500 1000; do
-    run_one "samplerate_${rate}" --window 1.0 --sample-rate "$rate"
+    run_one "samplerate_${rate}" --pmu-backend bcc --sample-freq 0 --window 1.0 --sample-rate "$rate"
 done
 
 # 2. 不同时间窗
