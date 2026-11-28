@@ -38,7 +38,7 @@ PYTHON_BIN="${PYTHON_BIN:-python3}"
 DRYRUN="${DRYRUN:-0}"
 EMIT_EVENTS="${EMIT_EVENTS:-0}"
 PER_TID="${PER_TID:-0}"
-EXTRA_LOADER_ARGS="${EXTRA_LOADER_ARGS:- --track-children}"
+EXTRA_LOADER_ARGS="${EXTRA_LOADER_ARGS:- --track-children --pmu-backend bcc}"
 
 BIN_PATH="${BIN_PATH:-}"
 TEST_PATH="${TEST_PATH:-}"

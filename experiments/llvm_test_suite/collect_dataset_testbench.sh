@@ -83,7 +83,7 @@ DRYRUN="${DRYRUN:-0}"
 DEDUP_AFTER_COLLECT="${DEDUP_AFTER_COLLECT:-1}"
 EMIT_EVENTS="${EMIT_EVENTS:-0}"
 PER_TID="${PER_TID:-0}"
-EXTRA_LOADER_ARGS="${EXTRA_LOADER_ARGS:- --track-children}"
+EXTRA_LOADER_ARGS="${EXTRA_LOADER_ARGS:- --track-children --pmu-backend bcc}"
 
 detect_available_variants() {
     local variant_dir variant
