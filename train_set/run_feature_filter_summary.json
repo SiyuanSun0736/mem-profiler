@@ -2,18 +2,18 @@
   "manifest_prefix": "manifest_bcc",
   "min_active_pids": 5,
   "min_cycles_per_iter": 0.0,
-  "n_seen": 435,
-  "n_kept": 431,
-  "n_filtered": 4,
+  "n_seen": 580,
+  "n_kept": 572,
+  "n_filtered": 8,
   "reasons": {
-    "low_active_pid_count": 4,
+    "low_active_pid_count": 8,
     "nonpositive_cycles_per_iter": 0
   },
   "by_variant": {
     "O0": {
-      "seen": 0,
-      "kept": 0,
-      "filtered": 0
+      "seen": 145,
+      "kept": 141,
+      "filtered": 4
     },
     "O1": {
       "seen": 145,
@@ -32,6 +32,46 @@
     }
   },
   "examples": [
+    {
+      "program": "Bullet",
+      "variant": "O0",
+      "active_pid_count": 4,
+      "cycles_per_iter": 45220618865.333336,
+      "output_dir": "data/llvm_test_suite/bcc/O0/Bullet_20261206_161914",
+      "reasons": [
+        "low_active_pid_count"
+      ]
+    },
+    {
+      "program": "PAQ8p",
+      "variant": "O0",
+      "active_pid_count": 2,
+      "cycles_per_iter": 70092897166.5,
+      "output_dir": "data/llvm_test_suite/bcc/O0/PAQ8p_20261206_173058",
+      "reasons": [
+        "low_active_pid_count"
+      ]
+    },
+    {
+      "program": "SciMark2-C",
+      "variant": "O0",
+      "active_pid_count": 2,
+      "cycles_per_iter": 140425006179.0,
+      "output_dir": "data/llvm_test_suite/bcc/O0/SciMark2-C_20261206_175226",
+      "reasons": [
+        "low_active_pid_count"
+      ]
+    },
+    {
+      "program": "mafft",
+      "variant": "O0",
+      "active_pid_count": 3,
+      "cycles_per_iter": 70178441802.0,
+      "output_dir": "data/llvm_test_suite/bcc/O0/mafft_20261206_164320",
+      "reasons": [
+        "low_active_pid_count"
+      ]
+    },
     {
       "program": "PAQ8p",
       "variant": "O1",

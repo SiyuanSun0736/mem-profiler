@@ -1,8 +1,8 @@
 {
-  "n_runs": 431,
-  "n_with_gt": 429,
-  "mae_score_log": 0.1814,
-  "corr_score_log": 0.8409,
-  "dir_accuracy": 0.7832,
-  "band_accuracy": 0.4965
+  "n_runs": 572,
+  "n_with_gt": 423,
+  "mae_score_log": 0.1411,
+  "corr_score_log": 0.9733,
+  "dir_accuracy": 0.7423,
+  "band_accuracy": 0.818
 }

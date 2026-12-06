@@ -1,69 +1,89 @@
 {
-  "baseline": "O1",
+  "baseline": "O0",
   "repeat_timing_name": "repeat_timing.json",
   "repeat_sidecar_root": "data/llvm_test_suite/repeat_timing_sidecars",
   "min_active_pids": 5,
   "min_active_window_ratio": 0.1,
   "active_window_ratio_available": true,
-  "n_seen": 431,
+  "n_seen": 572,
   "n_programs_seen": 144,
-  "n_input_ok": 427,
-  "n_input_filtered": 4,
-  "n_programs_with_loose_baseline": 143,
-  "n_programs_with_strict_baseline": 141,
+  "n_input_ok": 567,
+  "n_input_filtered": 5,
+  "n_programs_with_loose_baseline": 141,
+  "n_programs_with_strict_baseline": 140,
   "n_programs_with_repeat_baseline": 0,
-  "n_valid_loose": 429,
-  "n_valid_strict_proxy": 423,
+  "n_valid_loose": 564,
+  "n_valid_strict_proxy": 558,
   "n_valid_repeat": 0,
-  "n_valid_strict": 423,
+  "n_valid_strict": 558,
   "reasons": {
     "low_active_pid_count": 0,
-    "low_active_window_ratio": 4,
-    "missing_strict_baseline": 4
+    "low_active_window_ratio": 5,
+    "missing_strict_baseline": 9
   },
   "repeat_timing": {
     "n_available_rows": 0,
     "n_valid_rows": 0,
     "n_preferred_repeat": 0,
-    "n_preferred_proxy": 423,
+    "n_preferred_proxy": 558,
     "n_rescued_by_repeat_timing": 0
   },
   "by_variant": {
+    "O0": {
+      "seen": 141,
+      "input_ok": 140,
+      "input_filtered": 1,
+      "valid_loose": 141,
+      "valid_strict_proxy": 140,
+      "valid_repeat": 0,
+      "valid_strict": 140,
+      "preferred_repeat": 0,
+      "preferred_proxy": 140
+    },
     "O1": {
       "seen": 143,
       "input_ok": 141,
       "input_filtered": 2,
-      "valid_loose": 143,
-      "valid_strict_proxy": 141,
+      "valid_loose": 141,
+      "valid_strict_proxy": 139,
       "valid_repeat": 0,
-      "valid_strict": 141,
+      "valid_strict": 139,
       "preferred_repeat": 0,
-      "preferred_proxy": 141
+      "preferred_proxy": 139
     },
     "O2": {
       "seen": 144,
       "input_ok": 142,
       "input_filtered": 2,
-      "valid_loose": 143,
-      "valid_strict_proxy": 141,
+      "valid_loose": 141,
+      "valid_strict_proxy": 139,
       "valid_repeat": 0,
-      "valid_strict": 141,
+      "valid_strict": 139,
       "preferred_repeat": 0,
-      "preferred_proxy": 141
+      "preferred_proxy": 139
     },
     "O3": {
       "seen": 144,
       "input_ok": 144,
       "input_filtered": 0,
-      "valid_loose": 143,
-      "valid_strict_proxy": 141,
+      "valid_loose": 141,
+      "valid_strict_proxy": 140,
       "valid_repeat": 0,
-      "valid_strict": 141,
+      "valid_strict": 140,
       "preferred_repeat": 0,
-      "preferred_proxy": 141
+      "preferred_proxy": 140
     }
   },
   "examples": [
+    {
+      "program": "sim",
+      "variant": "O0",
+      "active_pid_count": 2523,
+      "active_window_ratio": 0.036813,
+      "wall_time_sec": 60.716703,
+      "output_dir": "/home/ssy/bishe/mem-profiler/data/llvm_test_suite/bcc/O0/sim_20261206_175329",
+      "time_score_invalid_reasons": "low_active_window_ratio"
+    },
     {
       "program": "MiBench_consumer-typeset",
       "variant": "O1",
