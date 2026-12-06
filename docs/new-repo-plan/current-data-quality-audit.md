@@ -1,62 +1,45 @@
 # 当前数据质量审计
 
-> 生成时间：2026-05-07 09:31:00Z  
+> 生成时间：2026-12-06 11:09:01Z  
 > 生成脚本：[scripts/audit_train_set_quality.py](../../scripts/audit_train_set_quality.py)  
 > 完整 JSON：[data_quality_audit.json](../../train_set/data_quality_audit.json)
 
 ## 1. 当前口径
 
-1. 当前 raw/curated manifests 已是严格的 145x4，shared_program_count=145。
-2. 当前训练链路使用的 run_features 是过滤后的子集：509 runs、1494 pairs、374 anchors。
-3. 当前过滤后仍只有 122 个完整四变体程序，另有 10 个程序缺至少一个 variant。
+1. 当前 raw/curated manifests 已是严格的 145x4，shared_program_count=None。
+2. 当前训练链路使用的 run_features 是过滤后的子集：572 runs、1706 pairs、423 anchors。
+3. 当前过滤后仍只有 141 个完整四变体程序，另有 3 个程序缺至少一个 variant。
 
 ## 2. 语义过滤完整名单
 
-1. 当前 curated 账本共 580 runs，其中 71 runs 被语义过滤，保留 509 runs。
-2. 过滤原因里 `low_active_pid_count=71`，`nonpositive_cycles_per_iter=57`。
+1. 当前 curated 账本共 580 runs，其中 8 runs 被语义过滤，保留 572 runs。
+2. 过滤原因里 `low_active_pid_count=8`，`nonpositive_cycles_per_iter=0`。
 3. 完整名单在 [data_quality_audit.json](../../train_set/data_quality_audit.json) 的 `semantic_filter.filtered_runs`。
 
 | Variant | Program | active_pid_count | cycles_per_iter | reasons |
 | --- | --- | --- | --- | --- |
-| O0 | Bullet | 4 | 72881139839.33 | low_active_pid_count |
-| O0 | McCat_03-testtrie | 1 | 0.00 | low_active_pid_count, nonpositive_cycles_per_iter |
-| O0 | McCat_05-eks | 1 | 0.00 | low_active_pid_count, nonpositive_cycles_per_iter |
-| O0 | MiBench_consumer-jpeg | 1 | 0.00 | low_active_pid_count, nonpositive_cycles_per_iter |
-| O0 | MiBench_consumer-typeset | 1 | 0.00 | low_active_pid_count, nonpositive_cycles_per_iter |
-| O0 | PAQ8p | 2 | 114816592508.00 | low_active_pid_count |
-| O0 | Prolangs-C++_employ | 1 | 0.00 | low_active_pid_count, nonpositive_cycles_per_iter |
-| O0 | Prolangs-C++_simul | 1 | 0.00 | low_active_pid_count, nonpositive_cycles_per_iter |
-| O0 | Prolangs-C_agrep | 1 | 0.00 | low_active_pid_count, nonpositive_cycles_per_iter |
-| O0 | Prolangs-C_bison | 1 | 0.00 | low_active_pid_count, nonpositive_cycles_per_iter |
-| O0 | SciMark2-C | 1 | 231091550590.00 | low_active_pid_count |
-| O0 | mafft | 3 | 111694709705.00 | low_active_pid_count |
-| O0 | mediabench_adpcm_rawcaudio | 1 | 0.00 | low_active_pid_count, nonpositive_cycles_per_iter |
-| O0 | mediabench_adpcm_rawdaudio | 1 | 0.00 | low_active_pid_count, nonpositive_cycles_per_iter |
-| O0 | mediabench_jpeg_jpeg-6a | 1 | 0.00 | low_active_pid_count, nonpositive_cycles_per_iter |
+| O0 | Bullet | 4 | 45220618865.33 | low_active_pid_count |
+| O0 | PAQ8p | 2 | 70092897166.50 | low_active_pid_count |
+| O0 | SciMark2-C | 2 | 140425006179.00 | low_active_pid_count |
+| O0 | mafft | 3 | 70178441802.00 | low_active_pid_count |
+| O1 | PAQ8p | 4 | 105337092769.00 | low_active_pid_count |
+| O1 | SciMark2-C | 4 | 23784664689.00 | low_active_pid_count |
+| O2 | SciMark2-C | 4 | 23647065225.67 | low_active_pid_count |
+| O3 | SciMark2-C | 4 | 47732323169.33 | low_active_pid_count |
 
 ## 3. 严格时间过滤与缺失基线
 
-1. 当前 run_features 里有 109 runs 进不了 strict-time 输入，主要原因都是低 `active_window_ratio`。
-2. 另有 10 条 run（分布在 4 个程序上）虽通过 strict 输入检查，但缺 strict O0 baseline。
+1. 当前 run_features 里有 5 runs 进不了 strict-time 输入，主要原因都是低 `active_window_ratio`。
+2. 另有 9 条 run（分布在 4 个程序上）虽通过 strict 输入检查，但缺 strict O0 baseline。
 3. 完整名单分别在 [data_quality_audit.json](../../train_set/data_quality_audit.json) 的 `strict_time_filter.filtered_runs`、`strict_time_filter.missing_strict_baseline_rows` 与 `strict_time_filter.missing_strict_baseline_programs`。
 
 | Variant | Program | active_window_ratio | active_windows | windows | reasons |
 | --- | --- | --- | --- | --- | --- |
-| O0 | BitBench_uuencode | 0.0181 | 36 | 1989 | low_active_window_ratio |
-| O0 | FreeBench_analyzer | 0.0613 | 56 | 913 | low_active_window_ratio |
-| O0 | FreeBench_distray | 0.0845 | 54 | 639 | low_active_window_ratio |
-| O0 | FreeBench_pcompress2 | 0.0991 | 55 | 555 | low_active_window_ratio |
-| O0 | MallocBench_gs | 0.0218 | 40 | 1837 | low_active_window_ratio |
-| O0 | McCat_01-qbsort | 0.0453 | 49 | 1081 | low_active_window_ratio |
-| O0 | McCat_04-bisect | 0.0482 | 41 | 850 | low_active_window_ratio |
-| O0 | McCat_08-main | 0.0285 | 43 | 1511 | low_active_window_ratio |
-| O0 | McCat_09-vor | 0.0993 | 58 | 584 | low_active_window_ratio |
-| O0 | McCat_17-bintr | 0.0801 | 53 | 662 | low_active_window_ratio |
-| O0 | MiBench_automotive-susan | 0.0673 | 53 | 788 | low_active_window_ratio |
-| O0 | MiBench_network-dijkstra | 0.0385 | 46 | 1195 | low_active_window_ratio |
-| O0 | MiBench_network-patricia | 0.0556 | 53 | 954 | low_active_window_ratio |
-| O0 | MiBench_security-rijndael | 0.0197 | 35 | 1777 | low_active_window_ratio |
-| O0 | MiBench_security-sha | 0.0117 | 24 | 2053 | low_active_window_ratio |
+| O0 | sim | 0.0368 | 2523 | 68535 | low_active_window_ratio |
+| O1 | MiBench_consumer-typeset | 0.0571 | 2674 | 46851 | low_active_window_ratio |
+| O1 | sim | 0.0252 | 1666 | 66124 | low_active_window_ratio |
+| O2 | MiBench_consumer-typeset | 0.0803 | 3738 | 46558 | low_active_window_ratio |
+| O2 | sim | 0.0366 | 2407 | 65710 | low_active_window_ratio |
 
 ### 3.1 缺失 strict O0 baseline 的程序
 
@@ -65,77 +48,69 @@
 | Bullet | O1, O2, O3 | O1, O2, O3 | O0 |
 | PAQ8p | O2, O3 | O2, O3 | O0, O1 |
 | mafft | O1, O2, O3 | O1, O2, O3 | O0 |
-| tramp3d-v4 | O1, O2, O3 | O1, O2 | O0 |
+| sim | O0, O1, O2, O3 | O3 |  |
 
 ### 3.2 缺失 strict O0 baseline 的 run
 
 | Variant | Program | active_window_ratio | wall_time_sec |
 | --- | --- | --- | --- |
-| O1 | Bullet | 0.7143 | 60.60 |
-| O1 | mafft | 0.9231 | 60.59 |
-| O1 | tramp3d-v4 | 0.1295 | 60.75 |
-| O2 | Bullet | 0.7059 | 60.61 |
-| O2 | PAQ8p | 0.8696 | 60.60 |
-| O2 | mafft | 0.9231 | 60.58 |
-| O2 | tramp3d-v4 | 0.1172 | 60.72 |
-| O3 | Bullet | 0.7059 | 60.61 |
-| O3 | PAQ8p | 0.8696 | 60.59 |
-| O3 | mafft | 0.9231 | 60.56 |
+| O1 | Bullet | 1.0000 | 60.05 |
+| O1 | mafft | 1.0000 | 60.03 |
+| O2 | Bullet | 0.9889 | 60.04 |
+| O2 | PAQ8p | 0.9714 | 60.04 |
+| O2 | mafft | 1.0000 | 60.03 |
+| O3 | Bullet | 1.0000 | 60.08 |
+| O3 | PAQ8p | 0.9714 | 60.07 |
+| O3 | mafft | 1.0000 | 60.03 |
+| O3 | sim | 0.1597 | 59.99 |
 
 ## 4. 过滤后覆盖缺口
 
-1. 当前过滤后的 run_features 覆盖 132 个程序，其中完整四变体程序 122 个。
-2. 不完整程序共有 10 个，完整名单在 [data_quality_audit.json](../../train_set/data_quality_audit.json) 的 `coverage_gaps.incomplete_programs`。
+1. 当前过滤后的 run_features 覆盖 144 个程序，其中完整四变体程序 141 个。
+2. 不完整程序共有 3 个，完整名单在 [data_quality_audit.json](../../train_set/data_quality_audit.json) 的 `coverage_gaps.incomplete_programs`。
 
 | Program | present_variants | missing_variants |
 | --- | --- | --- |
-| BitBench_uudecode | O0, O1, O2 | O3 |
-| BitBench_uuencode | O0 | O1, O2, O3 |
 | Bullet | O1, O2, O3 | O0 |
-| MiBench_security-sha | O0 | O1, O2, O3 |
 | PAQ8p | O2, O3 | O0, O1 |
-| Prolangs-C++_city | O0 | O1, O2, O3 |
 | mafft | O1, O2, O3 | O0 |
-| mediabench_gsm_toast | O0, O1 | O2, O3 |
-| mediabench_mpeg2_mpeg2dec | O0, O2 | O1, O3 |
-| tramp3d-v4 | O1, O2, O3 | O0 |
 
 ## 5. O2/O3 难例与 tie 区间
 
-1. O2/O3 是当前最难的近邻变体：test `acc_3cls=0.4500`，`aux_tie_recall=0.5455`。
-2. 当前 O2/O3 全量程序里，repeat-timing 候选 28 个，tie/near-tie 阈值候选 87 个。
+1. O2/O3 是当前最难的近邻变体：test `acc_3cls=0.8182`，`aux_tie_recall=0.0000`。
+2. 当前 O2/O3 全量程序里，repeat-timing 候选 2 个，tie/near-tie 阈值候选 25 个。
 3. 完整名单在 [data_quality_audit.json](../../train_set/data_quality_audit.json) 的 `pair_difficulty.o2_o3_programs`。
 
 | Pair | n_programs | tie_rate | median_|log_ratio| | test_acc_3cls | test_aux_tie_recall |
 | --- | --- | --- | --- | --- | --- |
-| O1-O2 | 126 | 0.1667 | 0.2791 | 0.6500 | 0.6667 |
-| O1-O3 | 125 | 0.2080 | 0.2238 | 0.7000 | 1.0000 |
-| O2-O3 | 126 | 0.4524 | 0.0587 | 0.4500 | 0.5455 |
+| O1-O2 | 143 | 0.1329 | 0.2935 | 0.5714 | 0.0000 |
+| O1-O3 | 143 | 0.0490 | 0.4056 | 0.7619 | nan |
+| O2-O3 | 144 | 0.0139 | 0.4187 | 0.8182 | 0.0000 |
 
 ### 5.1 O2/O3 样本分流建议
 
 | Program | abs_log_ratio | label | action_bucket | O2_active_ratio | O3_active_ratio |
 | --- | --- | --- | --- | --- | --- |
-| TSVC_Reductions-flt | 0.0011 | tie | tie_threshold_candidates | 0.8333 | 0.8333 |
-| TSVC_ControlLoops-flt | 0.0016 | tie | tie_threshold_candidates | 0.6667 | 0.6556 |
-| TSVC_ControlLoops-dbl | 0.0019 | tie | tie_threshold_candidates | 0.6629 | 0.6742 |
-| mafft | 0.0020 | tie | tie_threshold_candidates | 0.9231 | 0.9231 |
-| PAQ8p | 0.0027 | tie | tie_threshold_candidates | 0.8696 | 0.8696 |
-| Fhourstones-3.1 | 0.0032 | tie | tie_threshold_candidates | 0.4255 | 0.4255 |
-| NPB-serial_is | 0.0047 | tie | tie_threshold_candidates | 0.8219 | 0.8219 |
-| MiBench_network-dijkstra | 0.0050 | tie | repeat_timing_candidates | 0.0125 | 0.0095 |
-| TSVC_StatementReordering-dbl | 0.0054 | tie | tie_threshold_candidates | 0.6818 | 0.6818 |
-| TSVC_GlobalDataFlow-dbl | 0.0063 | tie | tie_threshold_candidates | 0.6020 | 0.6061 |
-| TSVC_LoopRerolling-dbl | 0.0064 | tie | tie_threshold_candidates | 0.7143 | 0.7024 |
-| Trimaran_enc-3des | 0.0064 | tie | tie_threshold_candidates | 0.5405 | 0.5405 |
-| TSVC_InductionVariable-dbl | 0.0072 | tie | tie_threshold_candidates | 0.6977 | 0.6977 |
-| TSVC_Recurrences-dbl | 0.0076 | tie | tie_threshold_candidates | 0.7375 | 0.7407 |
-| TSVC_Packing-dbl | 0.0078 | tie | tie_threshold_candidates | 0.6742 | 0.6742 |
+| VersaBench_bmm | 0.0208 | tie | tie_threshold_candidates | 1.0000 | 1.0000 |
+| llubenchmark | 0.0400 | tie | tie_threshold_candidates | 1.0000 | 1.0000 |
+| MiBench_consumer-jpeg | 0.0533 | i_better | near_tie_threshold_candidates | 0.6129 | 0.7665 |
+| DOE-ProxyApps-C_CoMD | 0.0538 | j_better | near_tie_threshold_candidates | 0.9933 | 1.0000 |
+| DOE-ProxyApps-C++_HACCKernels | 0.0591 | i_better | near_tie_threshold_candidates | 0.9945 | 1.0000 |
+| FreeBench_pcompress2 | 0.0672 | i_better | near_tie_threshold_candidates | 0.9942 | 0.9991 |
+| McCat_05-eks | 0.0744 | i_better | near_tie_threshold_candidates | 0.5742 | 0.6858 |
+| mediabench_mpeg2_mpeg2dec | 0.0769 | i_better | near_tie_threshold_candidates | 0.8296 | 0.9984 |
+| McCat_12-IOtest | 0.0819 | i_better | near_tie_threshold_candidates | 1.0000 | 0.9959 |
+| MiBench_automotive-bitcount | 0.1013 | i_better | near_tie_threshold_candidates | 0.9971 | 0.9967 |
+| Olden_treeadd | 0.1325 | i_better | near_tie_threshold_candidates | 0.9982 | 0.9983 |
+| McCat_17-bintr | 0.1690 | i_better | near_tie_threshold_candidates | 0.9967 | 0.9973 |
+| TSVC_Symbolics-dbl | 0.1809 | i_better | near_tie_threshold_candidates | 1.0000 | 0.9931 |
+| Prolangs-C++_city | 0.1936 | i_better | near_tie_threshold_candidates | 0.7848 | 0.9978 |
+| Fhourstones | 0.1957 | i_better | near_tie_threshold_candidates | 1.0000 | 0.9959 |
 
 ## 6. 建议的下一步
 
-1. P1 - 优先补 run_features 过滤口径与文档同步：当前 curated 账本是 145x4，但进入训练链路的只剩 509 runs；语义过滤丢掉了 71 runs，必须以过滤后口径描述模型结果。
-1. P2 - 优先补 strict-time 真值而不是继续扩样：严格时间口径先在输入阶段筛掉了 109 runs，另有 10 条 run（分布在 4 个程序上）缺 strict O0 baseline。
-1. P3 - 把 O2/O3 难例拆成补采、调阈值、补时序特征三类处理：O2/O3 难例里 repeat-timing 候选 28 个，tie/near-tie 阈值候选 87 个；剩余 11 个更适合先查时序特征。
-1. P4 - 把 10 个缺失变体程序从主评估口径里单列：当前只有 122 个程序保留了完整 O0/O1/O2/O3，仍有 10 个程序在过滤后缺变体。
+1. P1 - 优先补 run_features 过滤口径与文档同步：当前 curated 账本是 145x4，但进入训练链路的只剩 572 runs；语义过滤丢掉了 8 runs，必须以过滤后口径描述模型结果。
+1. P2 - 优先补 strict-time 真值而不是继续扩样：严格时间口径先在输入阶段筛掉了 5 runs，另有 9 条 run（分布在 4 个程序上）缺 strict O0 baseline。
+1. P3 - 把 O2/O3 难例拆成补采、调阈值、补时序特征三类处理：O2/O3 难例里 repeat-timing 候选 2 个，tie/near-tie 阈值候选 25 个；剩余 117 个更适合先查时序特征。
+1. P4 - 把 10 个缺失变体程序从主评估口径里单列：当前只有 141 个程序保留了完整 O0/O1/O2/O3，仍有 3 个程序在过滤后缺变体。
 

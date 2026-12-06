@@ -16,19 +16,19 @@
 | **参数敏感性与稳定性** | `results/sensitivity_20261128_203823/`<br>`results/stability_20261128_205452/` | 10 轮重复运行核心指标变异系数 `CV < 0.8%` |
 | **XSBench 科学计算案例** | `results/case_study_xsbench/`<br>`docs/xsbench_case_study_report.md` | `O0/O2/O3` 自动切分 `init`/`steady`，定位 `dTLB MPKI` 升至 `21.22` 与头号热点 `grid_search` |
 | **新版 `O0~O3` 全量数据集与特征工程** | `data/llvm_test_suite/manifest_bcc_{O0,O1,O2,O3}.jsonl`<br>`train_set/run_features*.parquet`<br>`train_set/pairs*.parquet` | • 新版采集器（`--track-children --pmu-backend bcc` + `4000 Hz` + `tracepoint` 缺页）采集 `O0~O3` 共 `580` 条运行（保留 `572` 条，覆盖 `144` 个程序，`1,706` 条配对，`log_ratio` 标准差 `1.1696`）<br>• `llc_mpki`/阶段 LLC 特征在无 `llc_load_misses` 时回退至 `cache-misses` 代理（`llc_store_misses`），`samples_per_ms` 与 `win_*_min` 补充 `log1p` 变换，剔除 4 个零方差特征后保留 **50 维有效特征** |
-| **主线 `PairTransformer` 重训与调优** | `train_set/model_transformer.pt`<br>`train_set/model_transformer_eval.json`<br>`train_set/score_eval.json` | • 针对 `O0~O3` 全量数据集调优配置（`d_model=64, nlayers=3, ffn=256, dropout=0.20, wd=3e-4, huber_delta=0.40, batch=32, noise=0.012`，`178,436` 参数）<br>• Val 集（22 程序 / 252 对）：`MAE=0.3274`、`R²=0.8011`、`dir_acc=0.9407`、`acc_3cls=0.865`<br>• Test 集（22 程序 / 254 对）：`MAE=0.2984`、`R²=0.8405`、`dir_acc=0.9016`、`acc_3cls=0.839`、`aux_acc_3cls=0.831`（其中 `O0-O1/O2/O3` 方向准确率 `95.24%/95.24%/90.48%`，`O1-O3` `90.48%`，`O2-O3` `85.71%`）<br>• 单程序锚点打分（`O0` 为基准，`423` 锚点，已按新口径重调 `score_tune_fine_variant_best.json`）：`MAE=0.1411`、`Pearson r=0.9733`、四档位准确率 **`81.80%`** |
+| **主线 `PairTransformer` 重训与调优** | `train_set/model_transformer.pt`<br>`train_set/model_transformer_eval.json`<br>`train_set/score_eval.json`<br>`train_set/score_time_eval.json` | • 针对 `O0~O3` 全量数据集调优配置（`d_model=64, nlayers=3, ffn=256, dropout=0.20, wd=3e-4, huber_delta=0.40, batch=32, noise=0.012`，`178,436` 参数）<br>• Val 集（22 程序 / 252 对）：`MAE=0.3274`、`R²=0.8011`、`dir_acc=0.9407`、`acc_3cls=0.865`<br>• Test 集（22 程序 / 254 对）：`MAE=0.2984`、`R²=0.8405`、`dir_acc=0.9016`、`acc_3cls=0.839`、`aux_acc_3cls=0.831`（其中 `O0-O1/O2/O3` 方向准确率 `95.24%/95.24%/90.48%`，`O1-O3` `90.48%`，`O2-O3` `85.71%`）<br>• 单程序锚点打分（`O0` 为基准，`423` 锚点，已按新口径重调 `score_tune_fine_variant_best.json`）：`MAE=0.1411`、`Pearson r=0.9733`、非基准方向准确率 **`98.94%`**、四档位准确率 **`81.80%`**<br>• 真实时间外部验证（`strict 419/423`）：模型分数 vs `score_time` `Pearson r=0.8832`、方向一致率 **`94.98%`**、档位一致率 **`83.29%`** |
+| **目标函数消融与数据质检** | `train_set/objective_ablation.md`<br>`train_set/data_quality_audit.json`<br>`docs/new-repo-plan/current-data-quality-audit.md` | • 目标函数消融（120 epochs）：`reg_ce`（`aux_class_lambda=0.05`）综合最优（`score=4.8497`，`aux_3cls=0.8110`，`O2-O3 tie recall=1.0000`）<br>• 数据质检审计：580 条运行保留 572 条（过滤 8 条低迭代），`O0~O3` 全口径对齐 |
 | **汇总对比报告** | `docs/perf_comparison_and_validation_report.md` | 已更新并同步至 `mem-ebpf/实验评测-perf对比测试与正确性验证报告.md` |
 
 ---
 
 ## 二、 历史消融与旧版口径产物（供参考）
 
-以下扩展实验与消融文件仍保留了早先 4 变体（`O0~O3`，509 runs / 1494 pairs）旧口径快照：
+以下扩展实验文件仍保留了早先 4 变体（`O0~O3`，509 runs / 1494 pairs）旧口径快照：
 
 | 项目 | 位置 | 说明 |
 | :--- | :--- | :--- |
 | **方法学开销历史实验** | `results/overhead_20261122_230543/` | 旧版 kprobe 时代测试，开销数据已被 `cross_tool_benchmark/` 替代 |
-| **目标函数消融实验** | `train_set/objective_ablation.md` | 旧版 4 变体口径下的目标函数对比 |
 | **扩展 Token 分支与旧校准对比** | `train_set/category_token*`, `hotspot_token*`, `fixed_work_*`, `uncertainty_anchor_weighting_comparison.md` | 基于旧版 4 变体数据集的输出 |
 
 ---

@@ -1018,8 +1018,21 @@ def main() -> None:
     mae   = float(np.abs(valid["score_log"] - valid["score_gt"]).mean())
     corr  = float(valid["score_log"].corr(valid["score_gt"]))
 
-    # 方向准确率（预测分 > 0 ↔ 真值分 > 0，即是否比 O0 更优）
-    dir_correct = ((valid["score_log"] > 0) == (valid["score_gt"] > 0)).mean()
+    # 方向准确率：
+    # - dir_accuracy: 排除基准锚点自身 (|score_gt| <= 1e-6，即 O0=0)，避免微小正偏置污染方向判别
+    # - dir_accuracy_all: 全量（含 score_gt == 0）严格 > 0 对齐
+    # - dir_accuracy_deadzone: 带 ±0.05 死区的三态方向一致率
+    non_zero_gt = valid[valid["score_gt"].abs() > 1e-6]
+    dir_correct = (
+        ((non_zero_gt["score_log"] > 0) == (non_zero_gt["score_gt"] > 0)).mean()
+        if len(non_zero_gt) > 0
+        else float("nan")
+    )
+    dir_correct_all = ((valid["score_log"] > 0) == (valid["score_gt"] > 0)).mean()
+    _dz = 0.05
+    _pred_sign = np.where(valid["score_log"] > _dz, 1, np.where(valid["score_log"] < -_dz, -1, 0))
+    _gt_sign = np.where(valid["score_gt"] > _dz, 1, np.where(valid["score_gt"] < -_dz, -1, 0))
+    dir_correct_deadzone = float((_pred_sign == _gt_sign).mean())
 
     # 档位准确率（预测档位 == 真值档位）
     valid = valid.copy()
@@ -1029,12 +1042,15 @@ def main() -> None:
     band_acc = (valid["band"] == valid["band_gt"]).mean()
 
     eval_report = {
-        "n_runs":          len(df_scores),
-        "n_with_gt":       len(valid),
-        "mae_score_log":   round(mae,      4),
-        "corr_score_log":  round(corr,     4),
-        "dir_accuracy":    round(float(dir_correct), 4),
-        "band_accuracy":   round(float(band_acc),    4),
+        "n_runs":                len(df_scores),
+        "n_with_gt":             len(valid),
+        "n_non_baseline_gt":     int(len(non_zero_gt)),
+        "mae_score_log":         round(mae,      4),
+        "corr_score_log":        round(corr,     4),
+        "dir_accuracy":          round(float(dir_correct), 4),
+        "dir_accuracy_all":      round(float(dir_correct_all), 4),
+        "dir_accuracy_deadzone": round(float(dir_correct_deadzone), 4),
+        "band_accuracy":         round(float(band_acc),    4),
     }
     eval_path = pathlib.Path(args.eval_output).resolve() \
         if args.eval_output else (REPO_ROOT / "train_set" / "score_eval.json").resolve()

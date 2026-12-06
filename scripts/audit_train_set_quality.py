@@ -773,7 +773,7 @@ def main() -> None:
     json_output_path = pathlib.Path(args.json_output)
     markdown_output_path = pathlib.Path(args.markdown_output)
 
-    manifest_summary = _load_json(manifest_summary_path)
+    manifest_summary = _load_json(manifest_summary_path) if manifest_summary_path.exists() else {}
     run_filter_summary = _load_json(run_filter_summary_path)
     time_filter_summary = _load_json(time_filter_summary_path)
     pairs_stats = _load_json(pairs_stats_path)

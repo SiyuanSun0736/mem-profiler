@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-05-11T13:10:03.624462+00:00",
+  "generated_at": "2026-12-06T11:10:59.059130+00:00",
   "config": "fixed_work_transformer",
   "pairs": "train_set/pairs.parquet",
   "seed": 42,
@@ -15,19 +15,19 @@
       "model_path": "train_set/objective_ablation/aux_0p00_dir_0p00/model_transformer.pt",
       "aux_class_lambda": 0.0,
       "direction_lambda": 0.0,
-      "test_mae": 0.5829,
-      "test_rmse": 0.882,
-      "test_r2": 0.8009,
-      "test_dir_acc": 0.8971,
-      "test_acc_3cls": 0.7708,
-      "test_aux_acc_3cls": 0.2667,
-      "test_aux_tie_recall": 0.4167,
-      "val_mae": 0.7,
-      "val_r2": 0.6271,
-      "val_aux_acc_3cls": 0.364,
-      "o2_o3_acc_3cls": 0.35,
-      "o2_o3_aux_acc_3cls": 0.4,
-      "o2_o3_aux_tie_recall": 0.4545,
+      "test_mae": 0.3188,
+      "test_rmse": 0.4561,
+      "test_r2": 0.8241,
+      "test_dir_acc": 0.873,
+      "test_acc_3cls": 0.8465,
+      "test_aux_acc_3cls": 0.5354,
+      "test_aux_tie_recall": 0.0,
+      "val_mae": 0.3792,
+      "val_r2": 0.7536,
+      "val_aux_acc_3cls": 0.6151,
+      "o2_o3_acc_3cls": 0.8182,
+      "o2_o3_aux_acc_3cls": 0.8182,
+      "o2_o3_aux_tie_recall": 0.0,
       "training_objective": {
         "regression_loss": "weighted_huber",
         "classification_loss": "disabled",
@@ -37,13 +37,13 @@
         "aux_class_lambda": 0.0,
         "class_balance_power": 0.5,
         "class_weights": {
-          "i_better": 0.787632,
-          "tie": 1.424735,
-          "j_better": 0.787632
+          "i_better": 0.516539,
+          "tie": 1.966922,
+          "j_better": 0.516539
         },
-        "final_train_loss": 0.098299,
-        "final_val_loss": 0.275209,
-        "final_val_reg_loss": 0.275209,
+        "final_train_loss": 0.076216,
+        "final_val_loss": 0.098288,
+        "final_val_reg_loss": 0.098288,
         "final_val_aux_class_loss": 0.0
       },
       "tie_strategy": {
@@ -55,7 +55,7 @@
         "class_balance_power": 0.5,
         "direction_lambda": 0.0
       },
-      "selection_score": 2.71517
+      "selection_score": 3.49357
     },
     {
       "objective_name": "reg_ce",
@@ -65,19 +65,19 @@
       "model_path": "train_set/objective_ablation/aux_0p05_dir_0p00/model_transformer.pt",
       "aux_class_lambda": 0.05,
       "direction_lambda": 0.0,
-      "test_mae": 0.5677,
-      "test_rmse": 0.8771,
-      "test_r2": 0.8031,
-      "test_dir_acc": 0.9069,
-      "test_acc_3cls": 0.7708,
-      "test_aux_acc_3cls": 0.8417,
-      "test_aux_tie_recall": 0.7222,
-      "val_mae": 0.6942,
-      "val_r2": 0.6308,
-      "val_aux_acc_3cls": 0.7675,
-      "o2_o3_acc_3cls": 0.4,
-      "o2_o3_aux_acc_3cls": 0.6,
-      "o2_o3_aux_tie_recall": 0.5455,
+      "test_mae": 0.3188,
+      "test_rmse": 0.4631,
+      "test_r2": 0.8187,
+      "test_dir_acc": 0.8811,
+      "test_acc_3cls": 0.8465,
+      "test_aux_acc_3cls": 0.811,
+      "test_aux_tie_recall": 0.2,
+      "val_mae": 0.37,
+      "val_r2": 0.7632,
+      "val_aux_acc_3cls": 0.8413,
+      "o2_o3_acc_3cls": 0.8182,
+      "o2_o3_aux_acc_3cls": 0.8182,
+      "o2_o3_aux_tie_recall": 1.0,
       "training_objective": {
         "regression_loss": "weighted_huber",
         "classification_loss": "weighted_cross_entropy",
@@ -87,14 +87,14 @@
         "aux_class_lambda": 0.05,
         "class_balance_power": 0.5,
         "class_weights": {
-          "i_better": 0.787632,
-          "tie": 1.424735,
-          "j_better": 0.787632
+          "i_better": 0.516539,
+          "tie": 1.966922,
+          "j_better": 0.516539
         },
-        "final_train_loss": 0.1235,
-        "final_val_loss": 0.30034,
-        "final_val_reg_loss": 0.267558,
-        "final_val_aux_class_loss": 0.65565
+        "final_train_loss": 0.091847,
+        "final_val_loss": 0.130367,
+        "final_val_reg_loss": 0.095095,
+        "final_val_aux_class_loss": 0.705445
       },
       "tie_strategy": {
         "tie_threshold": 0.05,
@@ -105,7 +105,7 @@
         "class_balance_power": 0.5,
         "direction_lambda": 0.0
       },
-      "selection_score": 4.14649
+      "selection_score": 4.84974
     },
     {
       "objective_name": "reg_ce",
@@ -115,19 +115,19 @@
       "model_path": "train_set/objective_ablation/aux_0p10_dir_0p00/model_transformer.pt",
       "aux_class_lambda": 0.1,
       "direction_lambda": 0.0,
-      "test_mae": 0.5625,
-      "test_rmse": 0.8691,
-      "test_r2": 0.8067,
-      "test_dir_acc": 0.8922,
-      "test_acc_3cls": 0.7708,
-      "test_aux_acc_3cls": 0.8375,
-      "test_aux_tie_recall": 0.6944,
-      "val_mae": 0.6856,
-      "val_r2": 0.6277,
-      "val_aux_acc_3cls": 0.7412,
-      "o2_o3_acc_3cls": 0.45,
-      "o2_o3_aux_acc_3cls": 0.55,
-      "o2_o3_aux_tie_recall": 0.5455,
+      "test_mae": 0.3179,
+      "test_rmse": 0.4551,
+      "test_r2": 0.8249,
+      "test_dir_acc": 0.9016,
+      "test_acc_3cls": 0.8386,
+      "test_aux_acc_3cls": 0.7874,
+      "test_aux_tie_recall": 0.0,
+      "val_mae": 0.368,
+      "val_r2": 0.7677,
+      "val_aux_acc_3cls": 0.8452,
+      "o2_o3_acc_3cls": 0.8182,
+      "o2_o3_aux_acc_3cls": 0.7727,
+      "o2_o3_aux_tie_recall": 0.0,
       "training_objective": {
         "regression_loss": "weighted_huber",
         "classification_loss": "weighted_cross_entropy",
@@ -137,14 +137,14 @@
         "aux_class_lambda": 0.1,
         "class_balance_power": 0.5,
         "class_weights": {
-          "i_better": 0.787632,
-          "tie": 1.424735,
-          "j_better": 0.787632
+          "i_better": 0.516539,
+          "tie": 1.966922,
+          "j_better": 0.516539
         },
-        "final_train_loss": 0.142978,
-        "final_val_loss": 0.334318,
-        "final_val_reg_loss": 0.267178,
-        "final_val_aux_class_loss": 0.6714
+        "final_train_loss": 0.105257,
+        "final_val_loss": 0.168868,
+        "final_val_reg_loss": 0.094275,
+        "final_val_aux_class_loss": 0.745932
       },
       "tie_strategy": {
         "tie_threshold": 0.05,
@@ -155,7 +155,7 @@
         "class_balance_power": 0.5,
         "direction_lambda": 0.0
       },
-      "selection_score": 4.08264
+      "selection_score": 3.95582
     },
     {
       "objective_name": "reg_ce",
@@ -165,19 +165,19 @@
       "model_path": "train_set/objective_ablation/aux_0p20_dir_0p00/model_transformer.pt",
       "aux_class_lambda": 0.2,
       "direction_lambda": 0.0,
-      "test_mae": 0.5748,
-      "test_rmse": 0.8752,
-      "test_r2": 0.804,
-      "test_dir_acc": 0.8922,
-      "test_acc_3cls": 0.7667,
-      "test_aux_acc_3cls": 0.8375,
-      "test_aux_tie_recall": 0.6667,
-      "val_mae": 0.6947,
-      "val_r2": 0.6224,
-      "val_aux_acc_3cls": 0.7719,
-      "o2_o3_acc_3cls": 0.25,
-      "o2_o3_aux_acc_3cls": 0.55,
-      "o2_o3_aux_tie_recall": 0.5455,
+      "test_mae": 0.316,
+      "test_rmse": 0.4549,
+      "test_r2": 0.8251,
+      "test_dir_acc": 0.877,
+      "test_acc_3cls": 0.8189,
+      "test_aux_acc_3cls": 0.7913,
+      "test_aux_tie_recall": 0.0,
+      "val_mae": 0.3804,
+      "val_r2": 0.7605,
+      "val_aux_acc_3cls": 0.8571,
+      "o2_o3_acc_3cls": 0.8182,
+      "o2_o3_aux_acc_3cls": 0.7727,
+      "o2_o3_aux_tie_recall": 0.0,
       "training_objective": {
         "regression_loss": "weighted_huber",
         "classification_loss": "weighted_cross_entropy",
@@ -187,14 +187,14 @@
         "aux_class_lambda": 0.2,
         "class_balance_power": 0.5,
         "class_weights": {
-          "i_better": 0.787632,
-          "tie": 1.424735,
-          "j_better": 0.787632
+          "i_better": 0.516539,
+          "tie": 1.966922,
+          "j_better": 0.516539
         },
-        "final_train_loss": 0.169624,
-        "final_val_loss": 0.403678,
-        "final_val_reg_loss": 0.267266,
-        "final_val_aux_class_loss": 0.682059
+        "final_train_loss": 0.142983,
+        "final_val_loss": 0.261385,
+        "final_val_reg_loss": 0.094834,
+        "final_val_aux_class_loss": 0.832756
       },
       "tie_strategy": {
         "tie_threshold": 0.05,
@@ -205,7 +205,7 @@
         "class_balance_power": 0.5,
         "direction_lambda": 0.0
       },
-      "selection_score": 4.07312
+      "selection_score": 3.92091
     },
     {
       "objective_name": "reg_ce",
@@ -215,19 +215,19 @@
       "model_path": "train_set/objective_ablation/aux_0p30_dir_0p00/model_transformer.pt",
       "aux_class_lambda": 0.3,
       "direction_lambda": 0.0,
-      "test_mae": 0.5738,
-      "test_rmse": 0.8762,
-      "test_r2": 0.8035,
-      "test_dir_acc": 0.8873,
-      "test_acc_3cls": 0.7583,
-      "test_aux_acc_3cls": 0.8292,
-      "test_aux_tie_recall": 0.5833,
-      "val_mae": 0.6947,
-      "val_r2": 0.623,
-      "val_aux_acc_3cls": 0.7763,
-      "o2_o3_acc_3cls": 0.25,
-      "o2_o3_aux_acc_3cls": 0.55,
-      "o2_o3_aux_tie_recall": 0.5455,
+      "test_mae": 0.3378,
+      "test_rmse": 0.4896,
+      "test_r2": 0.7974,
+      "test_dir_acc": 0.8607,
+      "test_acc_3cls": 0.811,
+      "test_aux_acc_3cls": 0.7913,
+      "test_aux_tie_recall": 0.0,
+      "val_mae": 0.4152,
+      "val_r2": 0.73,
+      "val_aux_acc_3cls": 0.8135,
+      "o2_o3_acc_3cls": 0.8182,
+      "o2_o3_aux_acc_3cls": 0.7727,
+      "o2_o3_aux_tie_recall": 0.0,
       "training_objective": {
         "regression_loss": "weighted_huber",
         "classification_loss": "weighted_cross_entropy",
@@ -237,14 +237,14 @@
         "aux_class_lambda": 0.3,
         "class_balance_power": 0.5,
         "class_weights": {
-          "i_better": 0.787632,
-          "tie": 1.424735,
-          "j_better": 0.787632
+          "i_better": 0.516539,
+          "tie": 1.966922,
+          "j_better": 0.516539
         },
-        "final_train_loss": 0.19906,
-        "final_val_loss": 0.480899,
-        "final_val_reg_loss": 0.270775,
-        "final_val_aux_class_loss": 0.700413
+        "final_train_loss": 0.175549,
+        "final_val_loss": 0.360639,
+        "final_val_reg_loss": 0.099433,
+        "final_val_aux_class_loss": 0.870689
       },
       "tie_strategy": {
         "tie_threshold": 0.05,
@@ -255,7 +255,7 @@
         "class_balance_power": 0.5,
         "direction_lambda": 0.0
       },
-      "selection_score": 4.04167
+      "selection_score": 3.89307
     }
   ],
   "best_trial": {
@@ -266,19 +266,19 @@
     "model_path": "train_set/objective_ablation/aux_0p05_dir_0p00/model_transformer.pt",
     "aux_class_lambda": 0.05,
     "direction_lambda": 0.0,
-    "test_mae": 0.5677,
-    "test_rmse": 0.8771,
-    "test_r2": 0.8031,
-    "test_dir_acc": 0.9069,
-    "test_acc_3cls": 0.7708,
-    "test_aux_acc_3cls": 0.8417,
-    "test_aux_tie_recall": 0.7222,
-    "val_mae": 0.6942,
-    "val_r2": 0.6308,
-    "val_aux_acc_3cls": 0.7675,
-    "o2_o3_acc_3cls": 0.4,
-    "o2_o3_aux_acc_3cls": 0.6,
-    "o2_o3_aux_tie_recall": 0.5455,
+    "test_mae": 0.3188,
+    "test_rmse": 0.4631,
+    "test_r2": 0.8187,
+    "test_dir_acc": 0.8811,
+    "test_acc_3cls": 0.8465,
+    "test_aux_acc_3cls": 0.811,
+    "test_aux_tie_recall": 0.2,
+    "val_mae": 0.37,
+    "val_r2": 0.7632,
+    "val_aux_acc_3cls": 0.8413,
+    "o2_o3_acc_3cls": 0.8182,
+    "o2_o3_aux_acc_3cls": 0.8182,
+    "o2_o3_aux_tie_recall": 1.0,
     "training_objective": {
       "regression_loss": "weighted_huber",
       "classification_loss": "weighted_cross_entropy",
@@ -288,14 +288,14 @@
       "aux_class_lambda": 0.05,
       "class_balance_power": 0.5,
       "class_weights": {
-        "i_better": 0.787632,
-        "tie": 1.424735,
-        "j_better": 0.787632
+        "i_better": 0.516539,
+        "tie": 1.966922,
+        "j_better": 0.516539
       },
-      "final_train_loss": 0.1235,
-      "final_val_loss": 0.30034,
-      "final_val_reg_loss": 0.267558,
-      "final_val_aux_class_loss": 0.65565
+      "final_train_loss": 0.091847,
+      "final_val_loss": 0.130367,
+      "final_val_reg_loss": 0.095095,
+      "final_val_aux_class_loss": 0.705445
     },
     "tie_strategy": {
       "tie_threshold": 0.05,
@@ -306,6 +306,6 @@
       "class_balance_power": 0.5,
       "direction_lambda": 0.0
     },
-    "selection_score": 4.14649
+    "selection_score": 4.84974
   }
 }
