@@ -57,27 +57,27 @@ CLASS_LABELS = ("i_better", "tie", "j_better")
 # patience        : 早停等待轮数
 TUNED_CONFIGS: dict[str, dict] = {
     "fixed_work_transformer": {
-        # 模型超参
+        # 模型超参（针对 O1~O3 BCC 4000Hz 数据集重新调优：2 层轻量编码器 + 强正则）
         "d_model":    64,
         "nhead":       2,
-        "nlayers":     3,
-        "ffn_dim":   256,
-        "dropout":  0.10,
+        "nlayers":     2,
+        "ffn_dim":   128,
+        "dropout":  0.25,
         # 训练超参
         "lr":               1.5e-4,
-        "wd":               1e-4,
+        "wd":               4e-4,
         "epochs":           300,
-        "batch":             64,
-        "patience":          55,
+        "batch":             32,
+        "patience":          65,
         "clip":             6.0,
-        "huber_delta":       0.5,
+        "huber_delta":      0.25,
         "direction_lambda": 0.0,
         "aux_class_lambda": DEFAULT_AUX_CLASS_LAMBDA,
         "near_tie_threshold": NEAR_TIE_THRESHOLD,
         "tie_reg_weight": DEFAULT_TIE_REG_WEIGHT,
         "near_tie_reg_weight": DEFAULT_NEAR_TIE_REG_WEIGHT,
         "class_balance_power": DEFAULT_CLASS_BALANCE_POWER,
-        "noise_std":       0.008,
+        "noise_std":       0.015,
     },
     "fixed_work_transformer_strong": {
         # 更深、更大 FFN，适合数据量增大后使用

@@ -1,21 +1,21 @@
 {
-  "n_pairs": 1494,
-  "n_programs": 129,
-  "feature_dim": 53,
-  "input_dim": 159,
+  "n_pairs": 860,
+  "n_programs": 144,
+  "feature_dim": 50,
+  "input_dim": 150,
   "tie_threshold": 0.05,
   "label_counts": {
-    "j_better": 643,
-    "i_better": 643,
-    "tie": 208
+    "j_better": 402,
+    "i_better": 402,
+    "tie": 56
   },
   "log_ratio_stats": {
     "mean": 0.0,
-    "std": 1.8576,
-    "min": -9.2968,
-    "max": 9.2968,
-    "p25": -0.8678,
+    "std": 0.54,
+    "min": -3.3807,
+    "max": 3.3807,
+    "p25": -0.3509,
     "median": 0.0,
-    "p75": 0.8678
+    "p75": 0.3509
   }
 }

@@ -93,18 +93,23 @@ LOG1P_FEATURES: frozenset[str] = frozenset({
     "win_llc_mpki_std",
     "win_llc_mpki_p95",
     "win_llc_mpki_peak_share",
+    "win_llc_mpki_min",
     "win_dtlb_mpki_mean",
     "win_dtlb_mpki_std",
     "win_dtlb_mpki_p95",
     "win_dtlb_mpki_peak_share",
+    "win_dtlb_mpki_min",
     "win_itlb_mpki_mean",
     "win_itlb_mpki_std",
     "win_itlb_mpki_p95",
     "win_itlb_mpki_peak_share",
+    "win_itlb_mpki_min",
     "win_fault_mean",
     "win_fault_std",
     "win_fault_p95",
     "win_fault_peak_share",
+    "win_fault_min",
+    "samples_per_ms",
     # mm syscall 密度（计数/字节 per ms，高度右偏）
     "mmap_per_ms",
     "munmap_per_ms",
@@ -235,10 +240,11 @@ def aggregate_run(windows: list[dict], completion_count: int | None = None) -> d
     feat["ipc"] = _safe_div(instr, cycles)
     feat["cpi"] = _safe_div(cycles, instr)
 
-    # LLC miss 率与 MPKI
+    # LLC miss 率与 MPKI（若硬件不支持 llc_load_misses，自动回退到 cache-misses 代理 llc_store_misses）
+    llc_miss_field = "llc_load_misses" if totals["llc_load_misses"] > 0 else "llc_store_misses"
     feat["llc_load_miss_rate"]  = _safe_div(totals["llc_load_misses"],  totals["llc_loads"])
     feat["llc_store_miss_rate"] = _safe_div(totals["llc_store_misses"], totals["llc_stores"])
-    feat["llc_mpki"]            = _safe_div(totals["llc_load_misses"],  instr) * 1000
+    feat["llc_mpki"]            = _safe_div(totals[llc_miss_field],     instr) * 1000
     feat["llc_store_mpki"]      = _safe_div(totals["llc_store_misses"], instr) * 1000
 
     # dTLB miss 率与 MPKI
@@ -288,9 +294,9 @@ def aggregate_run(windows: list[dict], completion_count: int | None = None) -> d
     for k, v in _window_stats(win_ipc).items():
         feat[f"win_ipc_{k}"] = v
 
-    # win_llc_mpki_*：每个窗口内的 LLC load MPKI
+    # win_llc_mpki_*：每个窗口内的 LLC MPKI
     win_llc_mpki = [
-        _safe_div(w.get("llc_load_misses", 0), w.get("instructions", 0)) * 1000
+        _safe_div(w.get(llc_miss_field, 0), w.get("instructions", 0)) * 1000
         for w in windows if w.get("instructions", 0) > 0
     ]
     for k, v in _window_stats(win_llc_mpki).items():
@@ -336,8 +342,8 @@ def aggregate_run(windows: list[dict], completion_count: int | None = None) -> d
         return _safe_div(instr, cyc)
 
     def _phase_llc_mpki(wins: list[dict]) -> float:
-        instr = sum(w.get("instructions", 0)    for w in wins)
-        miss  = sum(w.get("llc_load_misses", 0) for w in wins)
+        instr = sum(w.get("instructions", 0)   for w in wins)
+        miss  = sum(w.get(llc_miss_field, 0)   for w in wins)
         return _safe_div(miss, instr) * 1000
 
     def _phase_fault_per_win(wins: list[dict]) -> float:

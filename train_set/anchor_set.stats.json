@@ -1,24 +1,24 @@
 {
-  "baseline_variant": "O0",
+  "baseline_variant": "O1",
   "anchor_variants": [
-    "O0",
+    "O1",
     "O2",
     "O3"
   ],
-  "n_programs": 128,
-  "n_anchors": 374,
+  "n_programs": 143,
+  "n_anchors": 429,
   "anchors_by_variant": {
-    "O0": 128,
-    "O2": 124,
-    "O3": 122
+    "O1": 143,
+    "O2": 143,
+    "O3": 143
   },
-  "anchor_quality_mean": 0.5043,
-  "anchor_quality_min": 0.016,
-  "anchor_quality_max": 0.9985,
-  "score_min": -2.0936,
-  "score_max": 9.2968,
-  "score_p5": 0.0,
-  "score_p95": 4.5346,
-  "score_mean": 1.4051,
-  "score_std": 1.6152
+  "anchor_quality_mean": 0.935,
+  "anchor_quality_min": 0.1587,
+  "anchor_quality_max": 1.0,
+  "score_min": -3.3807,
+  "score_max": 1.3899,
+  "score_p5": -0.6941,
+  "score_p95": 0.7022,
+  "score_mean": -0.069,
+  "score_std": 0.4363
 }
