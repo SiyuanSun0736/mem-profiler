@@ -57,7 +57,7 @@ CLASS_LABELS = ("i_better", "tie", "j_better")
 # patience        : 早停等待轮数
 TUNED_CONFIGS: dict[str, dict] = {
     "fixed_work_transformer": {
-        # 模型超参（针对 O0~O3 全量 4 变体 BCC 4000Hz 数据集调优：3 层 + 强正则）
+        # 0~3 (O0~O3) 4变体全量 BCC 4000Hz 数据集专用调优预设（3 层 + 强正则）
         "d_model":    64,
         "nhead":       2,
         "nlayers":     3,
@@ -78,6 +78,30 @@ TUNED_CONFIGS: dict[str, dict] = {
         "near_tie_reg_weight": DEFAULT_NEAR_TIE_REG_WEIGHT,
         "class_balance_power": DEFAULT_CLASS_BALANCE_POWER,
         "noise_std":       0.012,
+    },
+    "bolt_transformer": {
+        # BOLT (O2-bolt / O2-bolt-opt / O3-bolt / O3-bolt-opt) 专用调优预设：
+        # 样本量更小且优化前后差异更细微，采用更轻容量 (2 层/FFN 128) + 更强正则 + 更小 Huber delta
+        "d_model":    64,
+        "nhead":       2,
+        "nlayers":     2,
+        "ffn_dim":   128,
+        "dropout":  0.25,
+        # 训练超参
+        "lr":               1.5e-4,
+        "wd":               4e-4,
+        "epochs":           300,
+        "batch":             32,
+        "patience":          65,
+        "clip":             6.0,
+        "huber_delta":      0.25,
+        "direction_lambda": 0.0,
+        "aux_class_lambda": DEFAULT_AUX_CLASS_LAMBDA,
+        "near_tie_threshold": NEAR_TIE_THRESHOLD,
+        "tie_reg_weight": DEFAULT_TIE_REG_WEIGHT,
+        "near_tie_reg_weight": DEFAULT_NEAR_TIE_REG_WEIGHT,
+        "class_balance_power": DEFAULT_CLASS_BALANCE_POWER,
+        "noise_std":       0.015,
     },
     "fixed_work_transformer_strong": {
         # 更深、更大 FFN，适合数据量增大后使用
@@ -868,24 +892,31 @@ def main() -> None:
     # ── Step 5: 按 variant 对细分 ─────────────────────────────────────────
     print("\n[info] test 集按 variant 对的回归/辅助分类表现：")
     per_pair: dict[str, dict] = {}
-    for vi in ["O0", "O1", "O2"]:
-        for vj in ["O1", "O2", "O3"]:
-            if vi >= vj:
-                continue
-            mask = (df_test["variant_i"] == vi) & (df_test["variant_j"] == vj)
-            if mask.sum() == 0:
-                continue
-            sub = df_test[mask]
-            yp, cls_logits = predict_with_aux_np(model, sub, device)
-            yt  = sub["log_ratio"].values.astype(np.float32)
-            m   = compute_metrics(yt, yp)
-            m.update(compute_aux_metrics(yt, cls_logits))
-            per_pair[f"{vi}-{vj}"] = m
-            print(
-                f"  {vi}-{vj}: n={m['n']:3d}  "
-                f"dir_acc={m['dir_acc']}  reg_acc_3cls={m['acc_3cls']:.3f}  "
-                f"aux_acc_3cls={m['aux_acc_3cls']:.3f}"
-            )
+    _rank_order = {
+        "O0": 0, "O1": 1, "O2": 2, "O3": 3,
+        "O2-bolt": 10, "O2-bolt-opt": 11, "O3-bolt": 12, "O3-bolt-opt": 13,
+    }
+    test_pairs = sorted(
+        {(str(r.variant_i), str(r.variant_j)) for r in df_test[["variant_i", "variant_j"]].drop_duplicates().itertuples(index=False)},
+        key=lambda p: (_rank_order.get(p[0], 99), p[0], _rank_order.get(p[1], 99), p[1]),
+    )
+    for vi, vj in test_pairs:
+        if (_rank_order.get(vi, 99), vi) >= (_rank_order.get(vj, 99), vj):
+            continue
+        mask = (df_test["variant_i"] == vi) & (df_test["variant_j"] == vj)
+        if mask.sum() == 0:
+            continue
+        sub = df_test[mask]
+        yp, cls_logits = predict_with_aux_np(model, sub, device)
+        yt  = sub["log_ratio"].values.astype(np.float32)
+        m   = compute_metrics(yt, yp)
+        m.update(compute_aux_metrics(yt, cls_logits))
+        per_pair[f"{vi}-{vj}"] = m
+        print(
+            f"  {vi}-{vj}: n={m['n']:3d}  "
+            f"dir_acc={m['dir_acc']}  reg_acc_3cls={m['acc_3cls']:.3f}  "
+            f"aux_acc_3cls={m['aux_acc_3cls']:.3f}"
+        )
 
     # ── 保存模型 ──────────────────────────────────────────────────────────
     model_path = out_dir / "model_transformer.pt"

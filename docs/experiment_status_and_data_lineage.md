@@ -33,6 +33,9 @@
 
 ---
 
-## 三、 尚待运行的扩展实验
+## 三、 尚待运行的扩展实验（与 `O0~O3` 主线已拆分隔离）
 
-- `experiments/llvm_test_suite/bolt_optimize.sh`：LLVM BOLT 二进制代码重排对比案例（对应论文 5.4.2 节）
+- **BOLT 独立目录与调参配置**：
+  - 数据与中间产物隔离至 `data/bolt_case_study/` 与 `train_set_bolt/`，不覆盖 `O0~O3` 主数据集（`data/llvm_test_suite/`）及主模型产物（`train_set/`）。
+  - `experiments/llvm_test_suite/bolt_optimize.sh`：LLVM BOLT 二进制代码重排对比案例（对应论文 5.4.2 节；默认读取/输出至 `data/bolt_case_study/`，支持 `-F <程序列表>` 过滤）。
+  - `experiments/llvm_test_suite/run_bolt_pipeline.sh`：BOLT 独立特征提取、配对、训练与打分流水线（`--variants O2-bolt,O2-bolt-opt,O3-bolt,O3-bolt-opt` + `--config bolt_transformer` 轻量正则预设，区别于 `O0~O3` 使用的 `fixed_work_transformer`）。

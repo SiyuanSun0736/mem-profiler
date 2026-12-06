@@ -40,7 +40,8 @@ REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 DEFAULT_MIN_ACTIVE_PIDS = 5
 DEFAULT_MIN_CYCLES_PER_ITER = 0.0
 
-VARIANTS = ["O0", "O1", "O2", "O3"]
+DEFAULT_VARIANTS = ["O0", "O1", "O2", "O3"]
+VARIANTS = DEFAULT_VARIANTS
 
 # ── 需要跨窗口求和的原始计数字段 ─────────────────────────────────────────
 SUM_FIELDS = [
@@ -405,6 +406,7 @@ def _semantic_invalid_reasons(
 def build_run_features(
     data_root: pathlib.Path,
     manifest_prefix: str = "manifest_bcc",
+    variants: list[str] | None = None,
 ) -> tuple[pd.DataFrame, dict[str, Any]]:
     """遍历所有 variant 的 manifest，聚合每条 run 的特征并返回过滤统计。"""
     return build_run_features_with_semantic_filter(
@@ -412,6 +414,7 @@ def build_run_features(
         manifest_prefix=manifest_prefix,
         min_active_pids=DEFAULT_MIN_ACTIVE_PIDS,
         min_cycles_per_iter=DEFAULT_MIN_CYCLES_PER_ITER,
+        variants=variants,
     )
 
 
@@ -420,11 +423,14 @@ def build_run_features_with_semantic_filter(
     manifest_prefix: str = "manifest_bcc",
     min_active_pids: int = DEFAULT_MIN_ACTIVE_PIDS,
     min_cycles_per_iter: float = DEFAULT_MIN_CYCLES_PER_ITER,
+    variants: list[str] | None = None,
 ) -> tuple[pd.DataFrame, dict[str, Any]]:
     """遍历所有 variant 的 manifest，聚合每条 run 的特征，过滤语义无效样本。"""
+    active_variants = list(variants) if variants is not None else list(DEFAULT_VARIANTS)
     records: list[dict] = []
     filter_stats: dict[str, Any] = {
         "manifest_prefix": manifest_prefix,
+        "variants": active_variants,
         "min_active_pids": int(min_active_pids),
         "min_cycles_per_iter": float(min_cycles_per_iter),
         "n_seen": 0,
@@ -436,12 +442,12 @@ def build_run_features_with_semantic_filter(
         },
         "by_variant": {
             variant: {"seen": 0, "kept": 0, "filtered": 0}
-            for variant in VARIANTS
+            for variant in active_variants
         },
         "examples": [],
     }
 
-    for variant in VARIANTS:
+    for variant in active_variants:
         manifest_path = data_root / f"{manifest_prefix}_{variant}.jsonl"
         if not manifest_path.exists():
             print(f"[skip] manifest 不存在: {manifest_path}", flush=True)
@@ -624,6 +630,11 @@ def main() -> None:
         help="输出目录，默认 train_set",
     )
     parser.add_argument(
+        "--variants",
+        default=",".join(DEFAULT_VARIANTS),
+        help="逗号分隔的变体列表，默认 O0,O1,O2,O3；BOLT 可设为 O2-bolt,O2-bolt-opt,O3-bolt,O3-bolt-opt",
+    )
+    parser.add_argument(
         "--min-active-pids",
         type=int,
         default=DEFAULT_MIN_ACTIVE_PIDS,
@@ -637,6 +648,10 @@ def main() -> None:
     )
     args = parser.parse_args()
 
+    variants = [v.strip() for v in args.variants.split(",") if v.strip()]
+    if not variants:
+        sys.exit("[错误] --variants 不能为空")
+
     data_root = (REPO_ROOT / args.data_root).resolve()
     out_dir   = (REPO_ROOT / args.output).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -646,7 +661,7 @@ def main() -> None:
 
     # ── Step 1. 聚合原始特征 ──────────────────────────────────────────────
     print("=" * 60, flush=True)
-    print("Step 1: 聚合运行级特征（MPKI 归一化）", flush=True)
+    print(f"Step 1: 聚合运行级特征（MPKI 归一化，variants={variants}）", flush=True)
     print("=" * 60, flush=True)
 
     df, filter_stats = build_run_features_with_semantic_filter(
@@ -654,6 +669,7 @@ def main() -> None:
         manifest_prefix=args.manifest_prefix,
         min_active_pids=args.min_active_pids,
         min_cycles_per_iter=args.min_cycles_per_iter,
+        variants=variants,
     )
     print(f"\n[info] 总计 {len(df)} 条运行记录，{len(df.columns)} 列", flush=True)
 
@@ -698,7 +714,7 @@ def main() -> None:
         f"min_cycles_per_iter>{filter_stats['min_cycles_per_iter']}",
         flush=True,
     )
-    for variant in VARIANTS:
+    for variant in variants:
         item = filter_stats["by_variant"][variant]
         print(
             f"  {variant}: seen={item['seen']} kept={item['kept']} filtered={item['filtered']}",

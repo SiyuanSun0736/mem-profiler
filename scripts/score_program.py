@@ -91,7 +91,16 @@ from train_transformer import (  # noqa: E402
 )
 
 F = len(NON_TIME_COLS)
-VARIANT_RANK = {"O0": 0, "O1": 1, "O2": 2, "O3": 3}
+VARIANT_RANK = {
+    "O0": 0,
+    "O1": 1,
+    "O2": 2,
+    "O3": 3,
+    "O2-bolt": 2,
+    "O2-bolt-opt": 3,
+    "O3-bolt": 4,
+    "O3-bolt-opt": 5,
+}
 CLASS_LABELS = ("i_better", "tie", "j_better")
 DEFAULT_TIE_GATE_THRESHOLD = 0.55
 DEFAULT_TIE_SHRINK_POWER = 1.0

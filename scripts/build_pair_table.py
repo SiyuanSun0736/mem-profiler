@@ -38,8 +38,18 @@ from feature_columns import DROPPED_INPUT_FEATURES, NON_TIME_COLS
 
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
-VARIANTS = ["O0", "O1", "O2", "O3"]
-_VARIANT_RANK = {v: i for i, v in enumerate(VARIANTS)}
+DEFAULT_VARIANTS = ["O0", "O1", "O2", "O3"]
+VARIANTS = DEFAULT_VARIANTS
+_VARIANT_RANK = {
+    "O0": 0,
+    "O1": 1,
+    "O2": 2,
+    "O3": 3,
+    "O2-bolt": 2,
+    "O2-bolt-opt": 3,
+    "O3-bolt": 4,
+    "O3-bolt-opt": 5,
+}
 
 TIE_THRESHOLD = 0.05  # |log(T_j/T_i)| < 0.05 视为持平
 
@@ -58,6 +68,7 @@ def build_pairs(
     df_z: pd.DataFrame,
     df_raw: pd.DataFrame,
     include_reverse: bool = True,
+    variants: list[str] | None = None,
 ) -> pd.DataFrame:
     """
     构建成对样本。每条记录包含：
@@ -66,6 +77,9 @@ def build_pairs(
     - xi_{col}, xj_{col}, diff_{col} 各 len(NON_TIME_COLS) 列
     - variant_rank_diff: rank(j) - rank(i)（越大说明 j 优化程度名义上越高）
     """
+    active_variants = list(variants) if variants is not None else list(DEFAULT_VARIANTS)
+    rank_map = {v: _VARIANT_RANK.get(v, i) for i, v in enumerate(active_variants)}
+
     # 检查特征列是否存在
     missing = [c for c in NON_TIME_COLS if c not in df_z.columns]
     if missing:
@@ -83,7 +97,7 @@ def build_pairs(
     records: list[dict] = []
 
     for prog in programs:
-        avail = [v for v in VARIANTS if (prog, v) in z_map and (prog, v) in raw_map]
+        avail = [v for v in active_variants if (prog, v) in z_map and (prog, v) in raw_map]
         if len(avail) < 2:
             continue
 
@@ -121,7 +135,7 @@ def build_pairs(
                     "log_ratio":        float(lr),
                     "label_class":      cls,
                     "label_int":        _CLASS_TO_INT[cls],
-                    "variant_rank_diff": _VARIANT_RANK[vj_] - _VARIANT_RANK[vi_],
+                    "variant_rank_diff": rank_map[vj_] - rank_map[vi_],
                 }
                 for k, col in enumerate(NON_TIME_COLS):
                     row[f"xi_{col}"]   = float(xi[k])
@@ -144,9 +158,18 @@ def main() -> None:
     parser.add_argument("--zscore", default="train_set/run_features_zscore.parquet")
     parser.add_argument("--raw",    default="train_set/run_features.parquet")
     parser.add_argument("--output", default="train_set")
+    parser.add_argument(
+        "--variants",
+        default=",".join(DEFAULT_VARIANTS),
+        help="逗号分隔的变体列表，默认 O0,O1,O2,O3；BOLT 可设为 O2-bolt,O2-bolt-opt,O3-bolt,O3-bolt-opt",
+    )
     parser.add_argument("--no-reverse", action="store_true",
                         help="不生成反向对（默认生成）")
     args = parser.parse_args()
+
+    variants = [v.strip() for v in args.variants.split(",") if v.strip()]
+    if len(variants) < 2:
+        sys.exit("[错误] --variants 至少需要 2 个变体")
 
     zscore_path = (REPO_ROOT / args.zscore).resolve()
     raw_path    = (REPO_ROOT / args.raw).resolve()
@@ -160,11 +183,14 @@ def main() -> None:
     df_raw = pd.read_parquet(raw_path)
 
     print(f"[info] z-score 特征：{len(df_z)} 条运行记录", flush=True)
+    print(f"[info] 目标变体：{variants}", flush=True)
     print(f"[info] 生成反向对：{not args.no_reverse}", flush=True)
     if DROPPED_INPUT_FEATURES:
         print(f"[info] 已从模型输入中剔除死特征: {', '.join(DROPPED_INPUT_FEATURES)}", flush=True)
 
-    df_pairs = build_pairs(df_z, df_raw, include_reverse=not args.no_reverse)
+    df_pairs = build_pairs(
+        df_z, df_raw, include_reverse=not args.no_reverse, variants=variants
+    )
 
     out_dir.mkdir(parents=True, exist_ok=True)
     df_pairs.to_parquet(out_dir / "pairs.parquet", index=False)
