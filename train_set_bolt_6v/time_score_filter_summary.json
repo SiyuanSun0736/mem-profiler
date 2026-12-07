@@ -1,0 +1,191 @@
+{
+  "baseline": "O2",
+  "repeat_timing_name": "repeat_timing.json",
+  "repeat_sidecar_root": "data/llvm_test_suite/repeat_timing_sidecars",
+  "min_active_pids": 5,
+  "min_active_window_ratio": 0.1,
+  "active_window_ratio_available": true,
+  "n_seen": 980,
+  "n_programs_seen": 173,
+  "n_input_ok": 922,
+  "n_input_filtered": 58,
+  "n_programs_with_loose_baseline": 144,
+  "n_programs_with_strict_baseline": 142,
+  "n_programs_with_repeat_baseline": 0,
+  "n_valid_loose": 864,
+  "n_valid_strict_proxy": 852,
+  "n_valid_repeat": 0,
+  "n_valid_strict": 852,
+  "reasons": {
+    "low_active_pid_count": 0,
+    "low_active_window_ratio": 58,
+    "missing_strict_baseline": 70
+  },
+  "repeat_timing": {
+    "n_available_rows": 0,
+    "n_valid_rows": 0,
+    "n_preferred_repeat": 0,
+    "n_preferred_proxy": 852,
+    "n_rescued_by_repeat_timing": 0
+  },
+  "by_variant": {
+    "O2": {
+      "seen": 144,
+      "input_ok": 142,
+      "input_filtered": 2,
+      "valid_loose": 144,
+      "valid_strict_proxy": 142,
+      "valid_repeat": 0,
+      "valid_strict": 142,
+      "preferred_repeat": 0,
+      "preferred_proxy": 142
+    },
+    "O2-bolt": {
+      "seen": 173,
+      "input_ok": 159,
+      "input_filtered": 14,
+      "valid_loose": 144,
+      "valid_strict_proxy": 142,
+      "valid_repeat": 0,
+      "valid_strict": 142,
+      "preferred_repeat": 0,
+      "preferred_proxy": 142
+    },
+    "O2-bolt-opt": {
+      "seen": 173,
+      "input_ok": 159,
+      "input_filtered": 14,
+      "valid_loose": 144,
+      "valid_strict_proxy": 142,
+      "valid_repeat": 0,
+      "valid_strict": 142,
+      "preferred_repeat": 0,
+      "preferred_proxy": 142
+    },
+    "O3": {
+      "seen": 144,
+      "input_ok": 144,
+      "input_filtered": 0,
+      "valid_loose": 144,
+      "valid_strict_proxy": 142,
+      "valid_repeat": 0,
+      "valid_strict": 142,
+      "preferred_repeat": 0,
+      "preferred_proxy": 142
+    },
+    "O3-bolt": {
+      "seen": 173,
+      "input_ok": 159,
+      "input_filtered": 14,
+      "valid_loose": 144,
+      "valid_strict_proxy": 142,
+      "valid_repeat": 0,
+      "valid_strict": 142,
+      "preferred_repeat": 0,
+      "preferred_proxy": 142
+    },
+    "O3-bolt-opt": {
+      "seen": 173,
+      "input_ok": 159,
+      "input_filtered": 14,
+      "valid_loose": 144,
+      "valid_strict_proxy": 142,
+      "valid_repeat": 0,
+      "valid_strict": 142,
+      "preferred_repeat": 0,
+      "preferred_proxy": 142
+    }
+  },
+  "examples": [
+    {
+      "program": "MiBench_consumer-typeset",
+      "variant": "O2",
+      "active_pid_count": 3738,
+      "active_window_ratio": 0.080287,
+      "wall_time_sec": 60.163316,
+      "output_dir": "/home/ssy/bishe/mem-profiler/data/llvm_test_suite/bcc/O2/MiBench_consumer-typeset_20261128_230822",
+      "time_score_invalid_reasons": "low_active_window_ratio"
+    },
+    {
+      "program": "sim",
+      "variant": "O2",
+      "active_pid_count": 2407,
+      "active_window_ratio": 0.036631,
+      "wall_time_sec": 60.423198,
+      "output_dir": "/home/ssy/bishe/mem-profiler/data/llvm_test_suite/bcc/O2/sim_20261128_235241",
+      "time_score_invalid_reasons": "low_active_window_ratio"
+    },
+    {
+      "program": "MiBench_office-ispell",
+      "variant": "O2-bolt",
+      "active_pid_count": 2319,
+      "active_window_ratio": 0.056078,
+      "wall_time_sec": 59.988227,
+      "output_dir": "/home/ssy/bishe/mem-profiler/data/bolt_case_study/bcc/O2-bolt/MiBench_office-ispell_20261206_211114",
+      "time_score_invalid_reasons": "low_active_window_ratio"
+    },
+    {
+      "program": "Prolangs-C_TimberWolfMC",
+      "variant": "O2-bolt",
+      "active_pid_count": 2643,
+      "active_window_ratio": 0.042595,
+      "wall_time_sec": 60.772761,
+      "output_dir": "/home/ssy/bishe/mem-profiler/data/bolt_case_study/bcc/O2-bolt/Prolangs-C_TimberWolfMC_20261206_221031",
+      "time_score_invalid_reasons": "low_active_window_ratio"
+    },
+    {
+      "program": "Prolangs-C_allroots",
+      "variant": "O2-bolt",
+      "active_pid_count": 3948,
+      "active_window_ratio": 0.064174,
+      "wall_time_sec": 60.857593,
+      "output_dir": "/home/ssy/bishe/mem-profiler/data/bolt_case_study/bcc/O2-bolt/Prolangs-C_allroots_20261206_213640",
+      "time_score_invalid_reasons": "low_active_window_ratio"
+    },
+    {
+      "program": "Prolangs-C_archie-client",
+      "variant": "O2-bolt",
+      "active_pid_count": 3033,
+      "active_window_ratio": 0.04361,
+      "wall_time_sec": 59.974181,
+      "output_dir": "/home/ssy/bishe/mem-profiler/data/bolt_case_study/bcc/O2-bolt/Prolangs-C_archie-client_20261206_213755",
+      "time_score_invalid_reasons": "low_active_window_ratio"
+    },
+    {
+      "program": "Prolangs-C_assembler",
+      "variant": "O2-bolt",
+      "active_pid_count": 4765,
+      "active_window_ratio": 0.076134,
+      "wall_time_sec": 60.496261,
+      "output_dir": "/home/ssy/bishe/mem-profiler/data/bolt_case_study/bcc/O2-bolt/Prolangs-C_assembler_20261206_213910",
+      "time_score_invalid_reasons": "low_active_window_ratio"
+    },
+    {
+      "program": "Prolangs-C_compiler",
+      "variant": "O2-bolt",
+      "active_pid_count": 4699,
+      "active_window_ratio": 0.069525,
+      "wall_time_sec": 60.648706,
+      "output_dir": "/home/ssy/bishe/mem-profiler/data/bolt_case_study/bcc/O2-bolt/Prolangs-C_compiler_20261206_214410",
+      "time_score_invalid_reasons": "low_active_window_ratio"
+    },
+    {
+      "program": "Prolangs-C_fixoutput",
+      "variant": "O2-bolt",
+      "active_pid_count": 3335,
+      "active_window_ratio": 0.044965,
+      "wall_time_sec": 60.529845,
+      "output_dir": "/home/ssy/bishe/mem-profiler/data/bolt_case_study/bcc/O2-bolt/Prolangs-C_fixoutput_20261206_215027",
+      "time_score_invalid_reasons": "low_active_window_ratio"
+    },
+    {
+      "program": "Prolangs-C_football",
+      "variant": "O2-bolt",
+      "active_pid_count": 3734,
+      "active_window_ratio": 0.050204,
+      "wall_time_sec": 60.314043,
+      "output_dir": "/home/ssy/bishe/mem-profiler/data/bolt_case_study/bcc/O2-bolt/Prolangs-C_football_20261206_215142",
+      "time_score_invalid_reasons": "low_active_window_ratio"
+    }
+  ]
+}

@@ -1,0 +1,258 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-07 12:28:40 UTC",
+  "model": "train_set_bolt_6v/model_transformer.pt",
+  "pairs": "train_set_bolt_6v/pairs.parquet",
+  "seed": 42,
+  "fit_split": "val",
+  "mode": "slope",
+  "min_samples": 16,
+  "prior_strength": 8.0,
+  "orientation": "unordered_pair_with_sign_flip",
+  "calibrators": {
+    "O2-O2-bolt": {
+      "enabled": true,
+      "n": 46,
+      "a": 0.9330741,
+      "b": 0.0,
+      "fit_raw_mae": 0.228815,
+      "fit_calibrated_mae": 0.219779,
+      "fit_raw_pearson": 0.801307,
+      "fit_calibrated_pearson": 0.801307
+    },
+    "O2-O2-bolt-opt": {
+      "enabled": true,
+      "n": 46,
+      "a": 0.89408197,
+      "b": 0.0,
+      "fit_raw_mae": 0.223058,
+      "fit_calibrated_mae": 0.211712,
+      "fit_raw_pearson": 0.748108,
+      "fit_calibrated_pearson": 0.748108
+    },
+    "O2-O3": {
+      "enabled": true,
+      "n": 46,
+      "a": 0.8874611,
+      "b": 0.0,
+      "fit_raw_mae": 0.204627,
+      "fit_calibrated_mae": 0.193296,
+      "fit_raw_pearson": 0.82037,
+      "fit_calibrated_pearson": 0.82037
+    },
+    "O2-O3-bolt": {
+      "enabled": true,
+      "n": 46,
+      "a": 0.95882867,
+      "b": 0.0,
+      "fit_raw_mae": 0.20611,
+      "fit_calibrated_mae": 0.202466,
+      "fit_raw_pearson": 0.873821,
+      "fit_calibrated_pearson": 0.873821
+    },
+    "O2-O3-bolt-opt": {
+      "enabled": true,
+      "n": 46,
+      "a": 0.90897344,
+      "b": 0.0,
+      "fit_raw_mae": 0.230452,
+      "fit_calibrated_mae": 0.221393,
+      "fit_raw_pearson": 0.713355,
+      "fit_calibrated_pearson": 0.713355
+    },
+    "O2-bolt-O2-bolt-opt": {
+      "enabled": true,
+      "n": 52,
+      "a": 0.99705855,
+      "b": 0.0,
+      "fit_raw_mae": 0.102462,
+      "fit_calibrated_mae": 0.102447,
+      "fit_raw_pearson": 0.811097,
+      "fit_calibrated_pearson": 0.811097
+    },
+    "O2-bolt-O3-bolt": {
+      "enabled": true,
+      "n": 52,
+      "a": 1.02002346,
+      "b": 0.0,
+      "fit_raw_mae": 0.091194,
+      "fit_calibrated_mae": 0.091219,
+      "fit_raw_pearson": 0.90205,
+      "fit_calibrated_pearson": 0.90205
+    },
+    "O2-bolt-O3-bolt-opt": {
+      "enabled": true,
+      "n": 52,
+      "a": 0.98539403,
+      "b": 0.0,
+      "fit_raw_mae": 0.055357,
+      "fit_calibrated_mae": 0.054961,
+      "fit_raw_pearson": 0.939358,
+      "fit_calibrated_pearson": 0.939358
+    },
+    "O2-bolt-opt-O3-bolt": {
+      "enabled": true,
+      "n": 52,
+      "a": 0.9939626,
+      "b": 0.0,
+      "fit_raw_mae": 0.077362,
+      "fit_calibrated_mae": 0.077409,
+      "fit_raw_pearson": 0.899471,
+      "fit_calibrated_pearson": 0.899471
+    },
+    "O2-bolt-opt-O3-bolt-opt": {
+      "enabled": true,
+      "n": 52,
+      "a": 0.97733518,
+      "b": 0.0,
+      "fit_raw_mae": 0.091095,
+      "fit_calibrated_mae": 0.090751,
+      "fit_raw_pearson": 0.722871,
+      "fit_calibrated_pearson": 0.722871
+    },
+    "O3-O2-bolt": {
+      "enabled": true,
+      "n": 46,
+      "a": 0.97977883,
+      "b": 0.0,
+      "fit_raw_mae": 0.090283,
+      "fit_calibrated_mae": 0.089725,
+      "fit_raw_pearson": 0.883746,
+      "fit_calibrated_pearson": 0.883746
+    },
+    "O3-O2-bolt-opt": {
+      "enabled": true,
+      "n": 46,
+      "a": 0.98498755,
+      "b": 0.0,
+      "fit_raw_mae": 0.102891,
+      "fit_calibrated_mae": 0.102467,
+      "fit_raw_pearson": 0.795722,
+      "fit_calibrated_pearson": 0.795722
+    },
+    "O3-O3-bolt": {
+      "enabled": true,
+      "n": 46,
+      "a": 1.00520557,
+      "b": 0.0,
+      "fit_raw_mae": 0.099487,
+      "fit_calibrated_mae": 0.099735,
+      "fit_raw_pearson": 0.850875,
+      "fit_calibrated_pearson": 0.850875
+    },
+    "O3-O3-bolt-opt": {
+      "enabled": true,
+      "n": 46,
+      "a": 0.94851989,
+      "b": 0.0,
+      "fit_raw_mae": 0.099602,
+      "fit_calibrated_mae": 0.096841,
+      "fit_raw_pearson": 0.789261,
+      "fit_calibrated_pearson": 0.789261
+    },
+    "O3-bolt-O3-bolt-opt": {
+      "enabled": true,
+      "n": 52,
+      "a": 1.0230156,
+      "b": 0.0,
+      "fit_raw_mae": 0.093456,
+      "fit_calibrated_mae": 0.092291,
+      "fit_raw_pearson": 0.890988,
+      "fit_calibrated_pearson": 0.890988
+    }
+  },
+  "split_metrics": {
+    "train": {
+      "n": 3216,
+      "raw": {
+        "n": 3216,
+        "mae": 0.0574,
+        "rmse": 0.0781,
+        "r2": 0.9571,
+        "dir_acc": 0.9866,
+        "acc_3cls": 0.8706,
+        "pearson": 0.9792
+      },
+      "calibrated": {
+        "n": 3216,
+        "mae": 0.0618,
+        "rmse": 0.0845,
+        "r2": 0.9498,
+        "dir_acc": 0.9866,
+        "acc_3cls": 0.8703,
+        "pearson": 0.9781
+      },
+      "mae_delta": 0.004424,
+      "pearson_delta": -0.001164
+    },
+    "val": {
+      "n": 726,
+      "raw": {
+        "n": 726,
+        "mae": 0.1307,
+        "rmse": 0.1897,
+        "r2": 0.6583,
+        "dir_acc": 0.8846,
+        "acc_3cls": 0.7355,
+        "pearson": 0.8189
+      },
+      "calibrated": {
+        "n": 726,
+        "mae": 0.1275,
+        "rmse": 0.186,
+        "r2": 0.6715,
+        "dir_acc": 0.8846,
+        "acc_3cls": 0.7383,
+        "pearson": 0.822
+      },
+      "mae_delta": -0.003168,
+      "pearson_delta": 0.003023
+    },
+    "test": {
+      "n": 726,
+      "raw": {
+        "n": 726,
+        "mae": 0.1442,
+        "rmse": 0.2002,
+        "r2": 0.6641,
+        "dir_acc": 0.9113,
+        "acc_3cls": 0.7658,
+        "pearson": 0.8158
+      },
+      "calibrated": {
+        "n": 726,
+        "mae": 0.1449,
+        "rmse": 0.2006,
+        "r2": 0.6627,
+        "dir_acc": 0.9113,
+        "acc_3cls": 0.7727,
+        "pearson": 0.8163
+      },
+      "mae_delta": 0.000705,
+      "pearson_delta": 0.00047
+    },
+    "fit": {
+      "n": 726,
+      "raw": {
+        "n": 726,
+        "mae": 0.1307,
+        "rmse": 0.1897,
+        "r2": 0.6583,
+        "dir_acc": 0.8846,
+        "acc_3cls": 0.7355,
+        "pearson": 0.8189
+      },
+      "calibrated": {
+        "n": 726,
+        "mae": 0.1275,
+        "rmse": 0.186,
+        "r2": 0.6715,
+        "dir_acc": 0.8846,
+        "acc_3cls": 0.7383,
+        "pearson": 0.822
+      },
+      "mae_delta": -0.003168,
+      "pearson_delta": 0.003023
+    }
+  }
+}

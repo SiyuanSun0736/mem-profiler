@@ -43,3 +43,7 @@
   - **样本规模**：`O2-bolt` / `O2-bolt-opt` / `O3-bolt` / `O3-bolt-opt` 各采集 174 个基准，语义过滤后保留 `692` 条运行（每变体 173）、`173` 个程序、`2,076` 个配对样本。
   - **PairTransformer (`bolt_transformer`, 2 层 / FFN 128 / dropout=0.15 / wd=2e-4 / huber_delta=0.25)**：Test `MAE=0.1235`、`R²=0.5319`、`dir_acc=88.42%`、`acc_3cls=71.5%`。
   - **参考锚点评分 (`score_program.py`, 基线 `O2-bolt`)**：`MAE(score_log)=0.0537`、`Pearson r=0.9195`、排除基线方向准确率 `82.08%`（死区三态一致率 `80.78%`）、档位准确率 `63.73%`。
+- **BOLT 6 变体联合实验**（`data/bolt_6variants/` → `train_set_bolt_6v/`，含 `O2, O2-bolt, O2-bolt-opt, O3, O3-bolt, O3-bolt-opt`）：
+  - **样本规模**：`980` 条运行记录（`O2`/`O3` 各 `144` 条，4 个 BOLT 变体各 `173` 条）、`173` 个程序、`4,668` 个配对样本。
+  - **PairTransformer (`bolt_transformer`)**：Test `MAE=0.1442`、`R²=0.6641`、`dir_acc=91.13%`、`acc_3cls=76.58%`（其中 `O2-bolt` vs `O2-bolt-opt` `dir_acc=82.35%`，`O3-bolt` vs `O3-bolt-opt` `dir_acc=100.0%`）。
+  - **参考锚点评分 (`score_program.py`, 基线 `O2`)**：`MAE(score_log)=0.0623`、`Pearson r=0.9567`、排除基线方向准确率 `99.17%`（全量 `92.94%`，死区三态一致率 `87.50%`）、档位准确率 `72.45%`。
