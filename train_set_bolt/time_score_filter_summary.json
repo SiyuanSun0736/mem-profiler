@@ -1,0 +1,169 @@
+{
+  "baseline": "O2-bolt",
+  "repeat_timing_name": "repeat_timing.json",
+  "repeat_sidecar_root": "data/llvm_test_suite/repeat_timing_sidecars",
+  "min_active_pids": 5,
+  "min_active_window_ratio": 0.1,
+  "active_window_ratio_available": true,
+  "n_seen": 692,
+  "n_programs_seen": 173,
+  "n_input_ok": 636,
+  "n_input_filtered": 56,
+  "n_programs_with_loose_baseline": 173,
+  "n_programs_with_strict_baseline": 159,
+  "n_programs_with_repeat_baseline": 0,
+  "n_valid_loose": 692,
+  "n_valid_strict_proxy": 636,
+  "n_valid_repeat": 0,
+  "n_valid_strict": 636,
+  "reasons": {
+    "low_active_pid_count": 0,
+    "low_active_window_ratio": 56,
+    "missing_strict_baseline": 0
+  },
+  "repeat_timing": {
+    "n_available_rows": 0,
+    "n_valid_rows": 0,
+    "n_preferred_repeat": 0,
+    "n_preferred_proxy": 636,
+    "n_rescued_by_repeat_timing": 0
+  },
+  "by_variant": {
+    "O2-bolt": {
+      "seen": 173,
+      "input_ok": 159,
+      "input_filtered": 14,
+      "valid_loose": 173,
+      "valid_strict_proxy": 159,
+      "valid_repeat": 0,
+      "valid_strict": 159,
+      "preferred_repeat": 0,
+      "preferred_proxy": 159
+    },
+    "O2-bolt-opt": {
+      "seen": 173,
+      "input_ok": 159,
+      "input_filtered": 14,
+      "valid_loose": 173,
+      "valid_strict_proxy": 159,
+      "valid_repeat": 0,
+      "valid_strict": 159,
+      "preferred_repeat": 0,
+      "preferred_proxy": 159
+    },
+    "O3-bolt": {
+      "seen": 173,
+      "input_ok": 159,
+      "input_filtered": 14,
+      "valid_loose": 173,
+      "valid_strict_proxy": 159,
+      "valid_repeat": 0,
+      "valid_strict": 159,
+      "preferred_repeat": 0,
+      "preferred_proxy": 159
+    },
+    "O3-bolt-opt": {
+      "seen": 173,
+      "input_ok": 159,
+      "input_filtered": 14,
+      "valid_loose": 173,
+      "valid_strict_proxy": 159,
+      "valid_repeat": 0,
+      "valid_strict": 159,
+      "preferred_repeat": 0,
+      "preferred_proxy": 159
+    }
+  },
+  "examples": [
+    {
+      "program": "MiBench_office-ispell",
+      "variant": "O2-bolt",
+      "active_pid_count": 2319,
+      "active_window_ratio": 0.056078,
+      "wall_time_sec": 59.988227,
+      "output_dir": "/home/ssy/bishe/mem-profiler/data/bolt_case_study/bcc/O2-bolt/MiBench_office-ispell_20261206_211114",
+      "time_score_invalid_reasons": "low_active_window_ratio"
+    },
+    {
+      "program": "Prolangs-C_TimberWolfMC",
+      "variant": "O2-bolt",
+      "active_pid_count": 2643,
+      "active_window_ratio": 0.042595,
+      "wall_time_sec": 60.772761,
+      "output_dir": "/home/ssy/bishe/mem-profiler/data/bolt_case_study/bcc/O2-bolt/Prolangs-C_TimberWolfMC_20261206_221031",
+      "time_score_invalid_reasons": "low_active_window_ratio"
+    },
+    {
+      "program": "Prolangs-C_allroots",
+      "variant": "O2-bolt",
+      "active_pid_count": 3948,
+      "active_window_ratio": 0.064174,
+      "wall_time_sec": 60.857593,
+      "output_dir": "/home/ssy/bishe/mem-profiler/data/bolt_case_study/bcc/O2-bolt/Prolangs-C_allroots_20261206_213640",
+      "time_score_invalid_reasons": "low_active_window_ratio"
+    },
+    {
+      "program": "Prolangs-C_archie-client",
+      "variant": "O2-bolt",
+      "active_pid_count": 3033,
+      "active_window_ratio": 0.04361,
+      "wall_time_sec": 59.974181,
+      "output_dir": "/home/ssy/bishe/mem-profiler/data/bolt_case_study/bcc/O2-bolt/Prolangs-C_archie-client_20261206_213755",
+      "time_score_invalid_reasons": "low_active_window_ratio"
+    },
+    {
+      "program": "Prolangs-C_assembler",
+      "variant": "O2-bolt",
+      "active_pid_count": 4765,
+      "active_window_ratio": 0.076134,
+      "wall_time_sec": 60.496261,
+      "output_dir": "/home/ssy/bishe/mem-profiler/data/bolt_case_study/bcc/O2-bolt/Prolangs-C_assembler_20261206_213910",
+      "time_score_invalid_reasons": "low_active_window_ratio"
+    },
+    {
+      "program": "Prolangs-C_compiler",
+      "variant": "O2-bolt",
+      "active_pid_count": 4699,
+      "active_window_ratio": 0.069525,
+      "wall_time_sec": 60.648706,
+      "output_dir": "/home/ssy/bishe/mem-profiler/data/bolt_case_study/bcc/O2-bolt/Prolangs-C_compiler_20261206_214410",
+      "time_score_invalid_reasons": "low_active_window_ratio"
+    },
+    {
+      "program": "Prolangs-C_fixoutput",
+      "variant": "O2-bolt",
+      "active_pid_count": 3335,
+      "active_window_ratio": 0.044965,
+      "wall_time_sec": 60.529845,
+      "output_dir": "/home/ssy/bishe/mem-profiler/data/bolt_case_study/bcc/O2-bolt/Prolangs-C_fixoutput_20261206_215027",
+      "time_score_invalid_reasons": "low_active_window_ratio"
+    },
+    {
+      "program": "Prolangs-C_football",
+      "variant": "O2-bolt",
+      "active_pid_count": 3734,
+      "active_window_ratio": 0.050204,
+      "wall_time_sec": 60.314043,
+      "output_dir": "/home/ssy/bishe/mem-profiler/data/bolt_case_study/bcc/O2-bolt/Prolangs-C_football_20261206_215142",
+      "time_score_invalid_reasons": "low_active_window_ratio"
+    },
+    {
+      "program": "Prolangs-C_loader",
+      "variant": "O2-bolt",
+      "active_pid_count": 3621,
+      "active_window_ratio": 0.052487,
+      "wall_time_sec": 60.600268,
+      "output_dir": "/home/ssy/bishe/mem-profiler/data/bolt_case_study/bcc/O2-bolt/Prolangs-C_loader_20261206_215758",
+      "time_score_invalid_reasons": "low_active_window_ratio"
+    },
+    {
+      "program": "Prolangs-C_plot2fig",
+      "variant": "O2-bolt",
+      "active_pid_count": 5246,
+      "active_window_ratio": 0.084789,
+      "wall_time_sec": 60.707727,
+      "output_dir": "/home/ssy/bishe/mem-profiler/data/bolt_case_study/bcc/O2-bolt/Prolangs-C_plot2fig_20261206_220415",
+      "time_score_invalid_reasons": "low_active_window_ratio"
+    }
+  ]
+}

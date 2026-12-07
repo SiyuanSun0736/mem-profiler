@@ -106,19 +106,70 @@ else
     echo "[skip] 跳过训练 (SKIP_TRAIN=1)"
 fi
 
-# 4. 生成基准评分
+# 4. 构建锚点集与时间评分表（以 VARIANTS 首个变体作为基线，默认 O2-bolt）
+BASELINE_VARIANT="${VARIANTS%%,*}"
+ANCHOR_ARGS=()
+IFS=',' read -ra _VAR_ARR <<< "$VARIANTS"
+for _v in "${_VAR_ARR[@]}"; do
+    ANCHOR_ARGS+=("$_v")
+done
+
+"$PYTHON_BIN" scripts/build_anchor_set.py \
+    --raw "$TRAIN_DIR/run_features.parquet" \
+    --zscore "$TRAIN_DIR/run_features_zscore.parquet" \
+    --output "$TRAIN_DIR/anchor_set.parquet" \
+    --anchors "${ANCHOR_ARGS[@]}"
+
+"$PYTHON_BIN" scripts/build_time_score_table.py \
+    --input "$TRAIN_DIR/run_features.parquet" \
+    --baseline "$BASELINE_VARIANT" \
+    --output "$TRAIN_DIR/time_scores.parquet" \
+    --summary-json "$TRAIN_DIR/time_score_filter_summary.json"
+
+# 5. Pair 校准 + 评分层精调 + 打分与时间外部验证
 if [[ -f "$TRAIN_DIR/model_transformer.pt" ]]; then
-    SCORE_ARGS=(
-        --zscore "$TRAIN_DIR/run_features_zscore.parquet"
-        --raw "$TRAIN_DIR/run_features.parquet"
+    CAL_ARGS=(
         --model "$TRAIN_DIR/model_transformer.pt"
+        --pairs "$TRAIN_DIR/pairs.parquet"
+        --output "$TRAIN_DIR/pair_calibration.json"
+        --report "$TRAIN_DIR/pair_calibration_report.json"
+        --seed "$SEED"
+    )
+    if [[ -n "$DEVICE" ]]; then
+        CAL_ARGS+=(--device "$DEVICE")
+    fi
+    "$PYTHON_BIN" scripts/fit_pair_calibration.py "${CAL_ARGS[@]}"
+
+    TUNE_ARGS=(
+        --model "$TRAIN_DIR/model_transformer.pt"
+        --anchor-set "$TRAIN_DIR/anchor_set.parquet"
+        --zscore "$TRAIN_DIR/run_features_zscore.parquet"
+        --time-scores "$TRAIN_DIR/time_scores.parquet"
         --output-prefix "$SCORE_PREFIX"
-        --variant-aware-anchor
+    )
+    if [[ -n "$DEVICE" ]]; then
+        TUNE_ARGS+=(--device "$DEVICE")
+    fi
+    "$PYTHON_BIN" scripts/tune_score_program_fine.py "${TUNE_ARGS[@]}"
+
+    SCORE_ARGS=(
+        --model "$TRAIN_DIR/model_transformer.pt"
+        --anchor-set "$TRAIN_DIR/anchor_set.parquet"
+        --zscore "$TRAIN_DIR/run_features_zscore.parquet"
+        --output "$TRAIN_DIR/scores.parquet"
+        --eval-output "$TRAIN_DIR/score_eval.json"
+        --tuned-defaults-json "${SCORE_PREFIX}_best.json"
+        --pair-calibration-json "$TRAIN_DIR/pair_calibration.json"
     )
     if [[ -n "$DEVICE" ]]; then
         SCORE_ARGS+=(--device "$DEVICE")
     fi
     "$PYTHON_BIN" scripts/score_program.py "${SCORE_ARGS[@]}"
+
+    "$PYTHON_BIN" scripts/evaluate_score_vs_time.py \
+        --scores "$TRAIN_DIR/scores.parquet" \
+        --time-scores "$TRAIN_DIR/time_scores.parquet" \
+        --output "$TRAIN_DIR/score_time_eval.json"
 else
     echo "[warn] 未找到 $TRAIN_DIR/model_transformer.pt，跳过打分"
 fi

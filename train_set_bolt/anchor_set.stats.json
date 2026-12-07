@@ -1,0 +1,26 @@
+{
+  "baseline_variant": "O2-bolt",
+  "anchor_variants": [
+    "O2-bolt",
+    "O2-bolt-opt",
+    "O3-bolt",
+    "O3-bolt-opt"
+  ],
+  "n_programs": 173,
+  "n_anchors": 692,
+  "anchors_by_variant": {
+    "O2-bolt": 173,
+    "O2-bolt-opt": 173,
+    "O3-bolt": 173,
+    "O3-bolt-opt": 173
+  },
+  "anchor_quality_mean": 0.8709,
+  "anchor_quality_min": 0.1685,
+  "anchor_quality_max": 1.0,
+  "score_min": -0.6305,
+  "score_max": 1.6403,
+  "score_p5": -0.3889,
+  "score_p95": 0.4148,
+  "score_mean": 0.0341,
+  "score_std": 0.2244
+}

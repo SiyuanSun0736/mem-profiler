@@ -290,21 +290,21 @@ for test_subdir in "$TEST_DIR"/*/; do
     else
         # ── A-3：插桩模式（无 LBR 时回退）────────────────────────────────────
         info "  [A] 生成插桩二进制..."
-        run_cmd "llvm-bolt '$binary' -instrument -o '$inst_binary'"
+        rm -f "$inst_fdata"
+        run_cmd "llvm-bolt '$binary' -instrument -o '$inst_binary' --instrumentation-file='$inst_fdata'"
 
         info "  [A] 运行插桩二进制 (${PMU_WINDOW}s)..."
         (
             cd "$test_subdir"
-            BOLT_FDATA_FILE="$inst_fdata"
-            export BOLT_FDATA_FILE
-            while true; do
+            _end_ts=$((SECONDS + PMU_WINDOW))
+            while [[ $SECONDS -lt $_end_ts ]]; do
                 eval "$(echo "$bench_cmd" | sed "s|${binary}|${inst_binary}|g")" \
                     >/dev/null 2>&1 || true
+                # 若单次运行已生成 fdata 且已超过窗口，则停止
+                [[ -f "$inst_fdata" && $SECONDS -ge $_end_ts ]] && break
             done
         ) &
         _BENCH_PID=$!
-        sleep "$PMU_WINDOW"
-        kill "$_BENCH_PID" 2>/dev/null || true
         wait "$_BENCH_PID" 2>/dev/null || true
         _BENCH_PID=""
 

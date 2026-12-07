@@ -33,9 +33,13 @@
 
 ---
 
-## 三、 尚待运行的扩展实验（与 `O0~O3` 主线已拆分隔离）
+## 三、 BOLT 独立扩展实验（与 `O0~O3` 主线完全隔离）
 
 - **BOLT 独立目录与调参配置**：
   - 数据与中间产物隔离至 `data/bolt_case_study/` 与 `train_set_bolt/`，不覆盖 `O0~O3` 主数据集（`data/llvm_test_suite/`）及主模型产物（`train_set/`）。
   - `experiments/llvm_test_suite/bolt_optimize.sh`：LLVM BOLT 二进制代码重排对比案例（对应论文 5.4.2 节；默认读取/输出至 `data/bolt_case_study/`，支持 `-F <程序列表>` 过滤）。
-  - `experiments/llvm_test_suite/run_bolt_pipeline.sh`：BOLT 独立特征提取、配对、训练与打分流水线（`--variants O2-bolt,O2-bolt-opt,O3-bolt,O3-bolt-opt` + `--config bolt_transformer` 轻量正则预设，区别于 `O0~O3` 使用的 `fixed_work_transformer`）。
+  - `experiments/llvm_test_suite/run_bolt_pipeline.sh`：BOLT 独立特征提取、配对、锚点、校准、精调与打分流水线（`--variants O2-bolt,O2-bolt-opt,O3-bolt,O3-bolt-opt` + `--config bolt_transformer`）。
+- **BOLT 全量实测与调参结果**（`train_set_bolt/`）：
+  - **样本规模**：`O2-bolt` / `O2-bolt-opt` / `O3-bolt` / `O3-bolt-opt` 各采集 174 个基准，语义过滤后保留 `692` 条运行（每变体 173）、`173` 个程序、`2,076` 个配对样本。
+  - **PairTransformer (`bolt_transformer`, 2 层 / FFN 128 / dropout=0.15 / wd=2e-4 / huber_delta=0.25)**：Test `MAE=0.1235`、`R²=0.5319`、`dir_acc=88.42%`、`acc_3cls=71.5%`。
+  - **参考锚点评分 (`score_program.py`, 基线 `O2-bolt`)**：`MAE(score_log)=0.0537`、`Pearson r=0.9195`、排除基线方向准确率 `82.08%`（死区三态一致率 `80.78%`）、档位准确率 `63.73%`。

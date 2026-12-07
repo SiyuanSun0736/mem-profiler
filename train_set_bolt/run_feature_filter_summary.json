@@ -1,0 +1,82 @@
+{
+  "manifest_prefix": "manifest_bcc",
+  "variants": [
+    "O2-bolt",
+    "O2-bolt-opt",
+    "O3-bolt",
+    "O3-bolt-opt"
+  ],
+  "min_active_pids": 5,
+  "min_cycles_per_iter": 0.0,
+  "n_seen": 696,
+  "n_kept": 692,
+  "n_filtered": 4,
+  "reasons": {
+    "low_active_pid_count": 4,
+    "nonpositive_cycles_per_iter": 0
+  },
+  "by_variant": {
+    "O2-bolt": {
+      "seen": 174,
+      "kept": 173,
+      "filtered": 1
+    },
+    "O2-bolt-opt": {
+      "seen": 174,
+      "kept": 173,
+      "filtered": 1
+    },
+    "O3-bolt": {
+      "seen": 174,
+      "kept": 173,
+      "filtered": 1
+    },
+    "O3-bolt-opt": {
+      "seen": 174,
+      "kept": 173,
+      "filtered": 1
+    }
+  },
+  "examples": [
+    {
+      "program": "SciMark2-C",
+      "variant": "O2-bolt",
+      "active_pid_count": 4,
+      "cycles_per_iter": 47495925057.333336,
+      "output_dir": "data/bolt_case_study/bcc/O2-bolt/SciMark2-C_20261206_222614",
+      "reasons": [
+        "low_active_pid_count"
+      ]
+    },
+    {
+      "program": "SciMark2-C",
+      "variant": "O2-bolt-opt",
+      "active_pid_count": 4,
+      "cycles_per_iter": 47695811673.666664,
+      "output_dir": "data/bolt_case_study/bcc/O2-bolt-opt/SciMark2-C_20261207_013920",
+      "reasons": [
+        "low_active_pid_count"
+      ]
+    },
+    {
+      "program": "SciMark2-C",
+      "variant": "O3-bolt",
+      "active_pid_count": 4,
+      "cycles_per_iter": 47579799940.0,
+      "output_dir": "data/bolt_case_study/bcc/O3-bolt/SciMark2-C_20261207_045237",
+      "reasons": [
+        "low_active_pid_count"
+      ]
+    },
+    {
+      "program": "SciMark2-C",
+      "variant": "O3-bolt-opt",
+      "active_pid_count": 4,
+      "cycles_per_iter": 71355257928.66667,
+      "output_dir": "data/bolt_case_study/bcc/O3-bolt-opt/SciMark2-C_20261207_080538",
+      "reasons": [
+        "low_active_pid_count"
+      ]
+    }
+  ]
+}

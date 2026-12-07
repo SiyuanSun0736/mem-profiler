@@ -81,15 +81,15 @@ TUNED_CONFIGS: dict[str, dict] = {
     },
     "bolt_transformer": {
         # BOLT (O2-bolt / O2-bolt-opt / O3-bolt / O3-bolt-opt) 专用调优预设：
-        # 样本量更小且优化前后差异更细微，采用更轻容量 (2 层/FFN 128) + 更强正则 + 更小 Huber delta
+        # 2 层轻容量 (FFN 128) + 适度正则 (dropout=0.15, wd=2e-4) + 小 Huber delta (0.25)
         "d_model":    64,
         "nhead":       2,
         "nlayers":     2,
         "ffn_dim":   128,
-        "dropout":  0.25,
+        "dropout":  0.15,
         # 训练超参
         "lr":               1.5e-4,
-        "wd":               4e-4,
+        "wd":               2e-4,
         "epochs":           300,
         "batch":             32,
         "patience":          65,
@@ -101,7 +101,7 @@ TUNED_CONFIGS: dict[str, dict] = {
         "tie_reg_weight": DEFAULT_TIE_REG_WEIGHT,
         "near_tie_reg_weight": DEFAULT_NEAR_TIE_REG_WEIGHT,
         "class_balance_power": DEFAULT_CLASS_BALANCE_POWER,
-        "noise_std":       0.015,
+        "noise_std":       0.010,
     },
     "fixed_work_transformer_strong": {
         # 更深、更大 FFN，适合数据量增大后使用

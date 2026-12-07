@@ -1,0 +1,21 @@
+{
+  "n_pairs": 2076,
+  "n_programs": 173,
+  "feature_dim": 50,
+  "input_dim": 150,
+  "tie_threshold": 0.05,
+  "label_counts": {
+    "tie": 878,
+    "j_better": 599,
+    "i_better": 599
+  },
+  "log_ratio_stats": {
+    "mean": 0.0,
+    "std": 0.2574,
+    "min": -1.6403,
+    "max": 1.6403,
+    "p25": -0.1097,
+    "median": 0.0,
+    "p75": 0.1097
+  }
+}

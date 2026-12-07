@@ -1,0 +1,11 @@
+{
+  "n_runs": 692,
+  "n_with_gt": 692,
+  "n_non_baseline_gt": 519,
+  "mae_score_log": 0.0537,
+  "corr_score_log": 0.9195,
+  "dir_accuracy": 0.8208,
+  "dir_accuracy_all": 0.7428,
+  "dir_accuracy_deadzone": 0.8078,
+  "band_accuracy": 0.6373
+}
