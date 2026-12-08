@@ -40,3 +40,11 @@ struct {
     __type(key,   __u32);
     __type(value, __u8);
 } child_pid_set SEC(".maps");
+
+/* 内核态按 (pid, tid, event_type, ip) 聚合热点计数 */
+struct {
+    __uint(type, BPF_MAP_TYPE_PERCPU_HASH);
+    __uint(max_entries, 16384);
+    __type(key,   struct ip_hotspot_key);
+    __type(value, __u64);
+} ip_hotspot_map SEC(".maps");

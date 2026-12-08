@@ -19,14 +19,21 @@ BPF_SRC     = bpf/mem_events.bpf.c
 BPF_OBJ     = bpf/mem_events.bpf.o
 SKEL_HEADER = bpf/mem_events.skel.h
 VMLINUX_H   = bpf/vmlinux.h
+CORE_BIN    = bin/mem_profiler_core
+CORE_SRC    = src/core_loader.c
 
-# 所有 bpf/ 头文件：任意一个变更均触发重编译
-BPF_HDRS    = $(wildcard bpf/*.h bpf/*.bpf.h)
+# 所有 bpf/ 头文件：任意一个变更均触发重编译（排除自动生成的 vmlinux.h 与 skel.h）
+BPF_HDRS    = bpf/mem_events.h $(wildcard bpf/*.bpf.h)
 
 .PHONY: all clean vmlinux help
 
-all: vmlinux $(BPF_OBJ) $(SKEL_HEADER)
-	@echo "[OK]   构建完成: $(BPF_OBJ)  $(SKEL_HEADER)"
+all: vmlinux $(BPF_OBJ) $(SKEL_HEADER) $(CORE_BIN)
+	@echo "[OK]   构建完成: $(BPF_OBJ)  $(SKEL_HEADER)  $(CORE_BIN)"
+
+$(CORE_BIN): $(CORE_SRC) $(SKEL_HEADER) bpf/mem_events.h
+	@echo "[CC]   $@"
+	@mkdir -p bin
+	gcc -O2 -Wall -Wextra -I. -Ibpf $(CORE_SRC) -lbpf -lelf -lz -o $@
 
 vmlinux: $(VMLINUX_H)
 

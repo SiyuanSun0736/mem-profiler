@@ -102,8 +102,8 @@ def run_perf_record() -> tuple[float, float, int, float, float]:
     return _run_perf_cmd(cmd, data_file)
 
 
-def run_ebpf(emit_events: bool = False) -> tuple[float, float, int, float, float]:
-    out_run = OUTPUT_DIR / f"_ebpf_tmp_{'diag' if emit_events else 'routine'}"
+def run_ebpf(emit_events: bool = False, use_core: bool = True) -> tuple[float, float, int, float, float]:
+    out_run = OUTPUT_DIR / f"_ebpf_tmp_{'core_' if use_core else ''}{'diag' if emit_events else 'routine'}"
     if out_run.exists():
         import shutil
         shutil.rmtree(out_run)
@@ -120,18 +120,30 @@ def run_ebpf(emit_events: bool = False) -> tuple[float, float, int, float, float
             pass
         time.sleep(0.01)
 
-    loader_cmd = [
-        sys.executable, str(ROOT_DIR / "src/loader.py"),
-        "--pid", str(p_bench.pid),
-        "--window", "1.0",
-        "--duration", "0",
-        "--output", str(out_run),
-        "--sync-target",
-    ]
-    if emit_events:
-        loader_cmd.extend(["--emit-events", "--pmu-backend", "bcc"])
+    if use_core:
+        loader_cmd = [
+            str(ROOT_DIR / "bin/mem_profiler_core"),
+            "--pid", str(p_bench.pid),
+            "--window", "1.0",
+            "--duration", "0",
+            "--output", str(out_run),
+            "--sync-target",
+        ]
+        if emit_events:
+            loader_cmd.append("--emit-events")
     else:
-        loader_cmd.extend(["--pmu-backend", "auto"])
+        loader_cmd = [
+            sys.executable, str(ROOT_DIR / "src/loader.py"),
+            "--pid", str(p_bench.pid),
+            "--window", "1.0",
+            "--duration", "0",
+            "--output", str(out_run),
+            "--sync-target",
+        ]
+        if emit_events:
+            loader_cmd.extend(["--emit-events", "--pmu-backend", "bcc"])
+        else:
+            loader_cmd.extend(["--pmu-backend", "auto"])
 
     clk_tck = os.sysconf("SC_CLK_TCK")
     t0 = time.perf_counter()
@@ -141,6 +153,9 @@ def run_ebpf(emit_events: bool = False) -> tuple[float, float, int, float, float
     last_ticks = 0
     max_hwm_kb = 0
     while p_bench.poll() is None:
+        if p_loader.poll() is not None:
+            p_bench.kill()
+            break
         ticks = _read_proc_cpu_ticks(p_loader.pid)
         if ticks is not None:
             last_ticks = ticks
@@ -163,11 +178,12 @@ def run_ebpf(emit_events: bool = False) -> tuple[float, float, int, float, float
         last_ticks = ticks_end
     max_hwm_kb = max(max_hwm_kb, _read_proc_vmhwm_kb(p_loader.pid))
 
-    p_loader.terminate()
-    try:
-        p_loader.wait(timeout=3.0)
-    except subprocess.TimeoutExpired:
-        p_loader.kill()
+    if p_loader.poll() is None:
+        p_loader.terminate()
+        try:
+            p_loader.wait(timeout=3.0)
+        except subprocess.TimeoutExpired:
+            p_loader.kill()
 
     runtime_ticks = max(0, last_ticks - (cpu_at_start or 0))
     runtime_cpu_ms = runtime_ticks * 1000.0 / clk_tck
@@ -184,8 +200,8 @@ def main():
         ("Baseline (Native)", run_baseline),
         ("perf stat", run_perf_stat),
         ("perf record (-g)", run_perf_record),
-        ("eBPF (WindowSnapshot)", lambda: run_ebpf(emit_events=False)),
-        ("eBPF (Event Attribution)", lambda: run_ebpf(emit_events=True)),
+        ("eBPF CO-RE (WindowSnapshot)", lambda: run_ebpf(emit_events=False, use_core=True)),
+        ("eBPF CO-RE (Event Attribution)", lambda: run_ebpf(emit_events=True, use_core=True)),
     ]
 
     results = []

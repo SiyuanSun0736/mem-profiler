@@ -22,7 +22,8 @@ int on_llc_load_miss(struct bpf_perf_event_data *ctx)
     __sync_fetch_and_add(&s->llc_load_misses, 1);
     touch_stats(s);
     __u64 ip = PT_REGS_IP(&ctx->regs);
-    emit_event(cfg, pid, tid, MEM_EVENT_LLC_LOAD_MISS, ip, ip);
+    __u64 w = ctx->sample_period ? ctx->sample_period : 1;
+    record_ip_hotspot(cfg, pid, tid, MEM_EVENT_LLC_LOAD_MISS, ip, w);
     return 0;
 }
 
@@ -42,6 +43,7 @@ int on_llc_store_miss(struct bpf_perf_event_data *ctx)
     __sync_fetch_and_add(&s->llc_store_misses, 1);
     touch_stats(s);
     __u64 ip = PT_REGS_IP(&ctx->regs);
-    emit_event(cfg, pid, tid, MEM_EVENT_LLC_STORE_MISS, ip, ip);
+    __u64 w = ctx->sample_period ? ctx->sample_period : 1;
+    record_ip_hotspot(cfg, pid, tid, MEM_EVENT_LLC_STORE_MISS, ip, w);
     return 0;
 }

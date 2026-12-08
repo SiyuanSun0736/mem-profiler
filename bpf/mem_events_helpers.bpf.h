@@ -106,6 +106,26 @@ static __always_inline void emit_event(struct collector_config *cfg,
     bpf_ringbuf_submit(ev, 0);
 }
 
+static __always_inline void record_ip_hotspot(const struct collector_config *cfg,
+                                              __u32 pid, __u32 tid,
+                                              __u8 type, __u64 ip, __u64 weight)
+{
+    if (!cfg->emit_events || ip == 0)
+        return;
+    struct ip_hotspot_key hkey = {
+        .pid = pid,
+        .tid = cfg->per_tid ? tid : 0,
+        .event_type = type,
+        .ip = ip,
+    };
+    __u64 *cnt = bpf_map_lookup_elem(&ip_hotspot_map, &hkey);
+    if (cnt) {
+        *cnt += weight;
+    } else {
+        bpf_map_update_elem(&ip_hotspot_map, &hkey, &weight, BPF_NOEXIST);
+    }
+}
+
 /* ================================================================== */
 /* HANDLER_PROLOGUE — 各 perf_event handler 公共入口宏                 */
 /* ================================================================== */

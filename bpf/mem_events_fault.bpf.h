@@ -7,6 +7,25 @@
  */
 #pragma once
 
+struct page_fault_user_ctx {
+    __u64 __unused;
+    unsigned long address;
+    unsigned long ip;
+    unsigned long error_code;
+};
+
+SEC("tp/exceptions/page_fault_user")
+int on_page_fault_tp(struct page_fault_user_ctx *ctx)
+{
+    HANDLER_PROLOGUE();
+
+    __sync_fetch_and_add(&s->minor_faults, 1);
+    touch_stats(s);
+
+    record_ip_hotspot(cfg, pid, tid, MEM_EVENT_MINOR_FAULT, (__u64)ctx->ip, 1);
+    return 0;
+}
+
 SEC("kprobe/handle_mm_fault")
 int BPF_KPROBE(on_page_fault,
                struct vm_area_struct *vma,

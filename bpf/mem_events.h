@@ -77,3 +77,11 @@ struct mem_event {
     __u64 addr;         /* 出错/采样地址 */
     __u64 ip;           /* 采样时的指令指针 */
 };
+
+struct ip_hotspot_key {
+    __u32 pid;
+    __u32 tid;
+    __u8  event_type;
+    __u8  _pad[7];
+    __u64 ip;
+};
